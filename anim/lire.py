@@ -1,0 +1,59 @@
+# Partie 1, « Compter son territoire », outil « lire une case » : LD r2 r1 lit la
+# case d'adresse r1 dans r2 ; SUB r2 r0 donne 0 quand la case est de ta couleur.
+# L'exemple lit trois cases ; la boucle de comptage reste à écrire.
+#
+#   capture.py anim anim/lire.py LireUneCase -o img/outil-ld.webp --fps 30
+from manim import *
+from commun import *
+
+
+class LireUneCase(Scene):
+    def construct(self):
+        self.next_section("LD r2 r1 : la case r1 est lue dans r2")
+        t = titre("Lire une case")
+        prog = bloc_code(["LD r2 r1", "SUB r2 r0"], 30).move_to(LEFT * 4.6 + UP * 1.6)
+        regs = Registres([1, 20, 0, 0]).scale(0.9).move_to(RIGHT * 4.6 + UP * 1.4)
+        m = Memoire(cols=16, rows=1, cote=0.78, centre=DOWN * 1.0)
+        self.play(FadeIn(t), FadeIn(m), FadeIn(prog), FadeIn(regs), run_time=0.6)
+        nums = VGroup(*[texte(str(16 + i), 22, DOUX).move_to(m.case(i).get_corner(DR) + UL * 0.14) for i in range(16)])
+        self.add(nums)
+        for i, (coul, txt) in enumerate([(BLEU, "1")] * 5 + [(ROUGE, "2")] * 3 + [(CASE, "0")] * 2 + [(BLEU, "1")] * 6):
+            m.colorer(i, coul).op(i, txt)
+        surl = surligne(prog[0])
+        self.play(Create(surl), run_time=0.4)
+        cadre = m.cadre(4, ALERTE)
+        p = phrase("r1 vaut 20 : LD lit la case 20. Elle contient 1 : r2 reçoit 1.")
+        self.play(FadeIn(p), Create(cadre), run_time=0.5)
+        jeton = code("1", 26, BLEU).move_to(m.case(4))
+        self.add(jeton)
+        self.play(jeton.animate.move_to(regs.vals[2]), run_time=0.9)
+        self.play(regs.maj(2, 1, BLEU), FadeOut(jeton), run_time=0.3)
+        self.wait(0.8)
+
+        self.next_section("SUB r2 r0 : 0, c'est ta couleur")
+        p2 = phrase("SUB r2 r0 : 1 − 1 = 0. Zéro veut dire : cette case est à toi.")
+        self.play(FadeTransform(p, p2), surl.animate.become(surligne(prog[1])), run_time=0.4)
+        self.play(regs.maj(2, 0, VERT), run_time=0.5)
+        self.wait(0.9)
+
+        self.next_section("une case du bot : 2 − 1 = 1, pas 0")
+        p3 = phrase("r1 vaut 21 : la case 21 contient 2. r2 reçoit 2, puis 2 − 1 = 1 : pas à toi.")
+        self.play(FadeTransform(p2, p3), surl.animate.become(surligne(prog[0])), regs.maj(1, 21), cadre.animate.move_to(m.case(5)), run_time=0.5)
+        jeton = code("2", 26, ROUGE).move_to(m.case(5))
+        self.add(jeton)
+        self.play(jeton.animate.move_to(regs.vals[2]), run_time=0.9)
+        self.play(regs.maj(2, 2, ROUGE), FadeOut(jeton), run_time=0.3)
+        self.play(surl.animate.become(surligne(prog[1])), run_time=0.3)
+        self.play(regs.maj(2, 1, ALERTE), run_time=0.5)
+        self.wait(0.9)
+
+        self.next_section("une case vide : 0 − 1 = −1")
+        p4 = phrase("r1 vaut 24 : la case 24 contient 0. 0 − 1 = −1 : pas à toi non plus.")
+        self.play(FadeTransform(p3, p4), surl.animate.become(surligne(prog[0])), regs.maj(1, 24), cadre.animate.move_to(m.case(8)), run_time=0.5)
+        self.play(regs.maj(2, 0, DOUX), run_time=0.4)
+        self.play(surl.animate.become(surligne(prog[1])), run_time=0.3)
+        self.play(regs.maj(2, -1, ALERTE), run_time=0.5)
+        self.wait(0.6)
+        p5 = phrase("Seules tes cases donnent 0 : c'est ce que ta boucle peut compter.")
+        self.play(FadeTransform(p4, p5))
+        self.wait(1.6)

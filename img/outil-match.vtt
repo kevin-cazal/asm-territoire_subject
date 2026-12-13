@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00.000 --> 00:03.100
+deux programmes dans la même mémoire
+
+00:03.100 --> 00:10.633
+cycle 1 : toi, puis le bot
+
+00:10.633 --> 00:15.433
+2000 cycles : chacun peint de son côté
+
+00:15.433 --> 00:17.833
+à la fin, on compte les cases
+

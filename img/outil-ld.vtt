@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00.000 --> 00:03.500
+LD r2 r1 : la case r1 est lue dans r2
+
+00:03.500 --> 00:05.300
+SUB r2 r0 : 0, c'est ta couleur
+
+00:05.300 --> 00:08.700
+une case du bot : 2 − 1 = 1, pas 0
+
+00:08.700 --> 00:13.600
+une case vide : 0 − 1 = −1
+

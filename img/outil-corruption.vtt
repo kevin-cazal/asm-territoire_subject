@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00.000 --> 00:04.000
+le bot peint en boucle depuis la case 64
+
+00:04.000 --> 00:06.700
+ton programme écrit 1 sur son ST
+
+00:06.700 --> 00:08.800
+le bot arrive sur la case 65 : planté
+
+00:08.800 --> 00:11.900
+pendant 20 cycles, il ne peint rien
+
+00:11.900 --> 00:15.500
+il redémarre avec son code
+

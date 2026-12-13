@@ -1,0 +1,50 @@
+# Subject manifest — convention 2.0 (ctfd-workshop-platform docs/CONTENT_CONVENTION.md §3.2).
+# Early build (9 décembre 2026) : les étapes sont les points du plan (OUTLINE.md), avec leurs
+# animations ; le texte des étapes n'est pas encore écrit.
+schema_version: "2.0"
+
+project:
+  name: "Territoire"
+  slug: "asm-territoire"
+  summary: "Deux programmes en assembleur peignent la même mémoire. Écris le tien, bats les bots."
+  entrypoint: "intro.md"
+
+cover:
+  media: img/intro-arene.png
+  tagline: "Ton programme peint la mémoire. Le bot aussi. Celui qui a le plus de cases gagne."
+
+# Le runtime : asm-arena_runtime, servi tel quel (modules ES, sans construction).
+runtime:
+  engine: "asm-arena"
+  language: "asm"
+  id: "asm-arena"
+  version: "dev1"
+  title: "L'arène"
+  # Ce que l'étape en cours règle dans l'arène (adaptateur asm-arena.js) : la durée du
+  # match et le bot, par nom d'étape. Les étapes bots prennent leur bot de token_id.
+  # La mémoire : petite (64 cases) pour les bases, moyenne (128) à partir des bots.
+  params:
+    steps:
+      "Découvrir l'arène": {memoire: petite, bot: 1}
+      "Peindre une case": {memoire: petite, bot: 1}
+      "Peindre plusieurs cases": {memoire: petite, bot: 1}
+      "La boucle qui peint": {memoire: petite, bot: 1}
+      "Le programme qui s'écrase lui-même": {memoire: petite, bot: 1}
+      "Premier match : le bot 1": {memoire: moyenne, cycles: 2000, bot: 1}
+      "Battre le bot 2": {memoire: moyenne, cycles: 2000, bot: 2}
+      "Battre le bot 3": {memoire: moyenne, cycles: 2000, bot: 3}
+      "Compter son territoire": {memoire: moyenne, bot: 1}
+  pane:
+    placement: side
+    open: false
+    size: 55
+
+platform:
+  mode_default: instructor_led
+  validation_default: checkpoint
+  points_default: 100
+
+documents:
+  - intro.md
+  - partie1.md
+  - partie2.md

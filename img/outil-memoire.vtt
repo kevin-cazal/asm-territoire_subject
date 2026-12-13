@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00.000 --> 00:05.500
+128 cases, numérotées de 0 à 127
+
+00:05.500 --> 00:09.131
+une suite de cases, pliée en 8 lignes
+
+00:09.131 --> 00:12.531
+après la 127, la 0 : la mémoire est circulaire
+
+00:12.531 --> 00:18.764
+une case contient un nombre ou une instruction
+
