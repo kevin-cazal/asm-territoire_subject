@@ -1,10 +1,13 @@
 # Partie 1, « Premier match : le bot 1 » : deux programmes dans la même mémoire,
 # un cycle = une instruction pour chacun, à tour de rôle ; à la fin du match on
-# compte les cases de chaque couleur.
+# compte les cases de chaque couleur. Une instruction occupe une case par mot.
 #
 #   capture.py anim anim/ordonnanceur.py LeMatch -o img/outil-match.webp --fps 30
 from manim import *
 from commun import *
+
+TOI = ["boucle:", "ST r0 r1", "INC r1", "JMP boucle"]                                    # 7 cases
+BOT = ["SET r2 #40", "boucle:", "ST r0 r1", "INC r1", "DEC r2", "JNZ boucle", "STP"]     # 13 cases
 
 
 class LeMatch(Scene):
@@ -13,17 +16,13 @@ class LeMatch(Scene):
         t = titre("Le match : un cycle, une instruction chacun")
         m = Memoire()
         self.play(FadeIn(t), FadeIn(m), run_time=0.6)
-        toi = ["SET", "ST", "INC", "JMP"]
-        bot = ["SET", "ST", "INC", "DEC", "ISZ", "JMP", "STP"]
-        for i, txt in enumerate(toi):
-            m.colorer(i, BLEU).op(i, txt)
-        for i, txt in enumerate(bot):
-            m.colorer(64 + i, ROUGE).op(64 + i, txt)
+        m.programme(0, TOI, BLEU)
+        m.programme(64, BOT, ROUGE)
         self.add(m.point(0), m.point(64))
         lt = texte("toi", 24, BLEU).next_to(m.case(0), UP, buff=0.12).shift(LEFT * 0.1)
         lb = texte("le bot", 24, ROUGE).next_to(m.case(64), LEFT, buff=0.2)
         self.play(FadeIn(lt), FadeIn(lb), run_time=0.5)
-        p = phrase("Ton programme part de la case 0, le bot de la case 64.")
+        p = phrase("Ton programme part de la case 0, le bot de la case 64. Chaque mot occupe une case.")
         self.play(FadeIn(p))
         self.wait(1.0)
 
@@ -33,11 +32,11 @@ class LeMatch(Scene):
         self.add(cpt)
         c1, c2 = m.cadre(0, BLANC), m.cadre(64, BLANC)
         self.add(c1, c2)
-        p2 = phrase("Un cycle : ton programme exécute une instruction, puis le bot une.")
+        p2 = phrase("Un cycle : ton programme exécute une instruction, puis le bot une. Le cadre saute d'un opcode à l'autre.")
         self.play(FadeTransform(p, p2), run_time=0.4)
-        # Cycle 1 : SET chacun. Cycle 2 : ST, les premières cases peintes. Ensuite INC, JMP…
-        plan_toi = [(0, None), (1, 4), (2, None), (3, None), (1, 5), (2, None), (3, None), (1, 6), (2, None), (3, None)]
-        plan_bot = [(64, None), (65, 71), (66, None), (67, None), (68, None), (69, None), (65, 72), (66, None), (67, None), (68, None)]
+        # (case de l'opcode, case peinte ou None) à chaque cycle
+        plan_toi = [(0, 7), (3, None), (5, None), (0, 8), (3, None), (5, None), (0, 9), (3, None)]
+        plan_bot = [(64, None), (67, 77), (70, None), (72, None), (74, None), (67, 78), (70, None), (72, None)]
         for k in range(8):
             a, pa = plan_toi[k]
             b, pb = plan_bot[k]
@@ -58,9 +57,9 @@ class LeMatch(Scene):
         self.play(FadeTransform(p2, p4), FadeOut(c1), FadeOut(c2), run_time=0.4)
         def avancer(mob):
             c = cycle.get_value()
-            for i in range(7, min(7 + int(c / 3), 60)):
+            for i in range(10, min(10 + int(c / 3), 60)):
                 m.case(i).set_fill(BLEU, 1)
-            for i in range(73, min(73 + int(c / 5), 120)):
+            for i in range(79, min(79 + int(c / 4), 117)):
                 m.case(i).set_fill(ROUGE, 1)
         m.cases.add_updater(avancer)
         self.play(cycle.animate.set_value(2000), run_time=4.0, rate_func=linear)

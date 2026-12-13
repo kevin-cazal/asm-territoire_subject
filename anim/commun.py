@@ -113,6 +113,22 @@ class Memoire(VGroup):
         """Le cadre de l'instruction en cours."""
         return SurroundingRectangle(self.case(i), color=couleur, buff=-0.03, stroke_width=3)
 
+    def programme(self, i0, lignes, couleur=BLEU):
+        """Pose un programme à partir de la case i0, une case par mot : l'opcode en clair,
+        les opérandes plus discrets. `lignes` : des chaînes comme « SET @4 r0 » (une
+        étiquette seule n'occupe pas de case). Renvoie la première case libre."""
+        i = i0
+        for l in lignes:
+            mots = l.replace(",", " ").split()
+            if not mots or mots[0].endswith(":"):
+                mots = mots[1:] if mots else []
+                if not mots:
+                    continue
+            for k, mot in enumerate(mots):
+                self.colorer(i, couleur).op(i, mot, BLANC if k == 0 else DOUX)
+                i += 1
+        return i
+
     def numero(self, i, couleur=DOUX):
         return texte(str(i), int(self.cote * 30), couleur).move_to(self.case(i).get_corner(DR) + UL * self.cote * 0.17)
 
