@@ -141,6 +141,10 @@ class Memoire(VGroup):
                 i += 1
         return i
 
+    def positions_cercle(self, rayon=3.0, centre=DOWN * 0.3):
+        """Les centres des cases rangées en cercle : la case 0 en haut, puis dans le sens des aiguilles."""
+        return [centre + rayon * np.array([math.sin(TAU * i / self.n), math.cos(TAU * i / self.n), 0]) for i in range(self.n)]
+
     def numero(self, i, couleur=DOUX):
         return texte(str(i), int(self.cote * 30), couleur).move_to(self.case(i).get_corner(DR) + UL * self.cote * 0.17)
 

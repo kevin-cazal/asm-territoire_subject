@@ -1,0 +1,11 @@
+WEBVTT
+
+00:00.000 --> 00:04.933
+SYS random : une adresse au hasard dans r3
+
+00:04.933 --> 00:11.433
+ST r0 r1 : la case tirée prend ta couleur
+
+00:11.433 --> 00:13.933
+le bot ne sait pas où écraser
+

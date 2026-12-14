@@ -41,7 +41,7 @@ Les étapes se font dans l'ordre : les bases, puis les trois bots.
 - Notion : un pointeur avancé par une boucle.
 - Réussi si : une ligne de ta couleur avance dans la grille toute seule.
 
-![La boucle qui peint : r1 contient l'adresse de la prochaine case ; ST r0 r1 peint la case r1 ; INC r1 fait avancer l'adresse ; JMP boucle recommence ; à chaque tour une case de plus, la ligne avance.](img/outil-boucle.webp)
+![La boucle qui peint : r0 contient ta couleur ; r1 vaut la taille de ton programme, la première case libre, c'est l'adresse de la prochaine case ; ST r0 r1 peint la case r1 ; INC r1 fait avancer l'adresse ; JMP boucle recommence ; à chaque tour une case de plus, la ligne avance.](img/outil-boucle.webp)
 <!-- ws:anim {src: img/outil-boucle.webm, chapters: img/outil-boucle.vtt} -->
 
 ## Le programme qui s'écrase lui-même
@@ -53,7 +53,7 @@ Les étapes se font dans l'ordre : les bases, puis les trois bots.
 - Un programme encore en cours à la fin du match n'a pas atteint son `STP` : il est fautif, ses cases ne comptent pas.
 - Réussi si : la ligne s'arrête juste avant ton code, le programme ne plante pas.
 
-![Le tour de la mémoire : la boucle peint jusqu'à la case 127 ; r1 vaut 128, c'est la case 0, ton code ; ST écrit 1 sur le SET puis sur lui-même ; la case 1 contient 1, pas une instruction : planté ; 20 cycles plus tard le code est reposé au départ.](img/outil-plantage.webp)
+![Le tour de la mémoire : la boucle peint jusqu'à la case 63 ; r1 vaut 64, c'est la case 0, ton code ; ST écrit 1 sur le mot ST ; la case 0 contient 1, pas une instruction : planté ; 20 cycles plus tard le code est reposé au départ, r1 vaut 7.](img/outil-plantage.webp)
 <!-- ws:anim {src: img/outil-plantage.webm, chapters: img/outil-plantage.vtt} -->
 
 ![Compter, puis s'arrêter : r2 compte les tours qui restent ; DEC r2 retire 1 et pose sr ; JNZ encore repart tant que sr n'a pas Z ; quand r2 vaut 0, sr a Z, JNZ ne saute pas ; STP arrête le programme.](img/outil-compter.webp)
@@ -94,7 +94,7 @@ Les étapes se font dans l'ordre : les bases, puis les trois bots.
 - Notion : boucle de comptage sur la mémoire.
 - Réussi si : `r2` affiche le même nombre que le score de l'arène.
 
-![Lire une case : LD r2 r1 lit la case d'adresse r1 dans r2 ; SUB r2 r0 donne 0 quand la case est à toi ; une case du bot donne 1, une case vide donne −1.](img/outil-ld.webp)
+![Lire une case : LD r2 r1 lit la case d'adresse r1 dans r2 ; CMP r2 r0 pose sr : Z quand la case est à toi, N quand elle est vide ; une case du bot ne donne ni Z ni N.](img/outil-ld.webp)
 <!-- ws:anim {src: img/outil-ld.webm, chapters: img/outil-ld.vtt} -->
 
 # Fin de la partie 1

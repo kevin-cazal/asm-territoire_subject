@@ -6,19 +6,18 @@
 from manim import *
 from commun import *
 
-LIGNES = ["boucle:", "ST r0 r1", "INC r1", "JMP boucle"]
+LIGNES = ["boucle:", "  ST r0 r1", "  INC r1", "  JMP boucle"]
 
 
 class LeProgrammeQuiSEcrase(Scene):
     def construct(self):
         self.next_section("la boucle fait le tour de la mémoire")
         t = titre("Le programme qui s'écrase lui-même")
-        prog = bloc_code(["boucle:", "ST r0 r1", "INC r1", "JMP boucle"], 22).move_to(LEFT * 5.2 + UP * 1.9)
+        prog = bloc_code(LIGNES, 22).move_to(LEFT * 5.2 + UP * 1.9)
         r1 = ValueTracker(7)
-        cpt = Compteur("r1", r1.get_value, chiffres=2, legende=("l'adresse",)).scale(0.8).move_to(RIGHT * 4.9 + UP * 1.9)
-        m = Memoire(rows=4, cote=0.62, centre=DOWN * 1.0)
-        self.play(FadeIn(t), FadeIn(m), FadeIn(prog), run_time=0.6)
-        self.add(cpt)
+        regs = Registres([1, 7, 0, 0]).scale(0.8).move_to(RIGHT * 5.2 + UP * 1.9)
+        m = Memoire(rows=4, cote=0.58, centre=LEFT * 0.7 + DOWN * 1.1)
+        self.play(FadeIn(t), FadeIn(m), FadeIn(prog), FadeIn(regs), run_time=0.6)
         m.programme(0, LIGNES)
         pt = m.point(0)
         self.add(pt)
@@ -33,24 +32,27 @@ class LeProgrammeQuiSEcrase(Scene):
         m.cases.add_updater(suivre)
         self.play(r1.animate.set_value(63), run_time=3.5, rate_func=linear)
         m.cases.remove_updater(suivre)
-        self.play(cadre.animate.move_to(m.case(0)), m.peindre(63, BLEU), run_time=0.4)
+        self.play(regs.maj(1, 63, ALERTE), m.peindre(63, BLEU), run_time=0.4)
+        cadre.move_to(m.case(0))
         self.wait(0.6)
 
         self.next_section("r1 vaut 64 : c'est la case 0, ton code")
         p2 = phrase("INC r1 : r1 vaut 64. Après la 63 vient la 0 : c'est ton code.", ALERTE)
-        self.play(FadeTransform(p, p2), r1.animate.set_value(64), cadre.animate.move_to(m.case(3)), run_time=0.7)
-        self.play(cadre.animate.move_to(m.case(5)), run_time=0.3)
-        self.play(cadre.animate.move_to(m.case(0)), run_time=0.3)
+        cadre.move_to(m.case(3))
+        self.play(FadeTransform(p, p2), regs.maj(1, 64, ROUGE), run_time=0.7)
+        cadre.move_to(m.case(5)); self.wait(0.3)
+        cadre.move_to(m.case(0)); self.wait(0.3)
         self.play(FadeOut(m.ops[0]), FadeIn(m.op(0, "1")), Flash(m.case(0), color=ALERTE), run_time=0.6)
         p3 = phrase("ST écrit 1 dans la case 0 : le mot ST lui-même est perdu.", ALERTE)
         self.play(FadeTransform(p2, p3), run_time=0.5)
-        self.play(cadre.animate.move_to(m.case(3)), r1.animate.set_value(65), run_time=0.3)
-        self.play(cadre.animate.move_to(m.case(5)), run_time=0.3)
-        self.wait(0.4)
+        cadre.move_to(m.case(3))
+        self.play(regs.maj(1, 65, ROUGE), run_time=0.3)
+        cadre.move_to(m.case(5)); self.wait(0.4)
 
         self.next_section("planté : la case 0 contient 1, pas une instruction")
-        self.play(cadre.animate.move_to(m.case(0)).set_color(ROUGE), run_time=0.5)
-        etat = texte("planté", 30, ROUGE).next_to(cpt, DOWN, buff=0.5)
+        cadre.move_to(m.case(0))
+        self.play(cadre.animate.set_color(ROUGE), run_time=0.5)
+        etat = texte("planté", 30, ROUGE).next_to(regs, DOWN, buff=0.4)
         p4 = phrase("JMP boucle revient sur la case 0 : elle contient 1, pas une instruction. Planté.", ROUGE)
         self.play(FadeTransform(p3, p4), FadeIn(etat), run_time=0.6)
         self.wait(1.0)
@@ -64,8 +66,8 @@ class LeProgrammeQuiSEcrase(Scene):
         self.play(compte.animate.set_value(0), run_time=2.0, rate_func=linear)
         self.play(FadeOut(delai), FadeOut(etat), run_time=0.3)
         m.retirer(0)
-        self.play(FadeIn(m.op(0, "ST"), scale=0.5),
-                  r1.animate.set_value(7), cadre.animate.move_to(m.case(0)).set_color(BLANC), run_time=0.8)
+        cadre.move_to(m.case(0))
+        self.play(FadeIn(m.op(0, "ST"), scale=0.5), regs.maj(1, 7, ALERTE), cadre.animate.set_color(BLANC), run_time=0.8)
         p6 = phrase("Un programme qui fait le tour de la mémoire écrase son propre code.")
         self.play(FadeTransform(p5, p6))
         self.wait(1.5)

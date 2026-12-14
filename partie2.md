@@ -14,10 +14,13 @@ Peindre une case sur deux, ou une sur trois, au lieu d'une ligne continue.
 #### Boîte à outils
 
 > 🧰 **`ADD r x`** ajoute `x` à `r`. `x` est un registre ou une valeur : `ADD r1 #2` fait avancer `r1` de deux cases.
+>
+> ![Parcours par pas : r1 part de la première case libre ; ST r0 r1 peint la case r1, puis ADD r1 #2 fait sauter r1 d'une case ; une case sur deux ; avec ADD r1 #3, une case sur trois.](img/outil-pas.webp)
+> <!-- ws:anim {src: img/outil-pas.webm, chapters: img/outil-pas.vtt} -->
 
 > 🧰 **`SUB r x`** retire `x` à `r`, de la même façon.
 
-> 🧰 Pour comparer deux programmes, lance chacun contre le même bot et note les deux scores à la fin du match.
+> 🧰 **Comparer deux programmes** : lance chacun contre le même bot et note les deux scores à la fin du match.
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -38,6 +41,9 @@ Demande d'avoir fait Aléatoire. Un pointeur qui saute n'importe où dans la mé
 > 🧰 **`SYS random`** met dans `r3` un nombre entre 0 et la taille de la mémoire moins 1. Le programme est bloqué pendant 4 cycles.
 
 > 🧰 **`ST r0 r3`** peint la case dont l'adresse est dans `r3`, quelle que soit cette adresse.
+>
+> ![Parcours au hasard : SYS random bloque le programme quatre cycles puis met une adresse au hasard dans r3 ; ST r0 r3 peint cette case ; les cases de ta couleur sont dispersées ; chaque case coûte six cycles au lieu de trois.](img/outil-hasard.webp)
+> <!-- ws:anim {src: img/outil-hasard.webm, chapters: img/outil-hasard.vtt} -->
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -60,9 +66,9 @@ Une instruction qui peint une bande de cases d'un coup.
 > ![Remplissage : r1 donne l'adresse de départ de la bande, r2 le nombre de cases ; SYS memset bloque le programme onze cycles pendant que la machine écrit deux cases par cycle ; la bande passe la fin de la ligne de la grille : la mémoire est une ligne ; vingt cases en onze cycles.](img/outil-memset.webp)
 > <!-- ws:anim {src: img/outil-memset.webm, chapters: img/outil-memset.vtt} -->
 
-> 🧰 Pendant l'appel, le programme est bloqué : il n'exécute rien. Les cases s'écrivent quand même : c'est la machine qui copie, pas ton programme.
+> 🧰 **Pendant l'appel**, le programme est bloqué : il n'exécute rien. Les cases s'écrivent quand même : c'est la machine qui copie, pas ton programme.
 
-> 🧰 Une bande de 20 cases depuis la case 20 passe de la case 20 à la case 39 : elle change de ligne sur la grille, parce que la mémoire est une ligne même dessinée en grille.
+> 🧰 **Une bande qui change de ligne** : 20 cases depuis la case 20 vont de la case 20 à la case 39 ; sur la grille elle passe à la ligne suivante, parce que la mémoire est une ligne même dessinée en grille.
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -83,6 +89,9 @@ Un programme qui suit un chemin fixé par des sauts, au lieu de dérouler ses li
 > 🧰 **`pc`** est le compteur ordinal : la case de l'instruction en cours, comptée depuis ton départ. `SET r3 pc` la lit. `SET pc r3` y saute.
 
 > 🧰 **`JMP etiquette`** saute à l'étiquette. Le cadre blanc de la grille montre où est le programme : un saut le fait bondir.
+>
+> ![Tour sur rail : trois morceaux écrits dans l'ordre un, deux, trois ; JMP trois fait bondir le compteur ordinal à la case 13 sans passer par deux ; JMP deux le ramène à la case 7 ; l'ordre d'exécution est un, trois, deux.](img/outil-rail.webp)
+> <!-- ws:anim {src: img/outil-rail.webm, chapters: img/outil-rail.vtt} -->
 
 > 🧰 Une étiquette ne prend pas de case. Chaque mot d'une instruction en prend une : `JMP suite` en prend deux.
 <!-- /ws:toolbox -->
@@ -165,6 +174,9 @@ Demande d'avoir fait Clone. Deux programmes qui se parlent par une case de la m�
 > 🧰 Une case convenue entre l'original et le clone est une boîte aux lettres : l'un écrit un nombre dedans avec `SET @N r…`, l'autre la lit avec `LD r… r…` et compare avec `CMP`.
 
 > 🧰 **Recevoir un message** : lire la case en boucle avec `LD`, `CMP`, et `JZ` vers la lecture tant que la case vaut 0.
+>
+> ![Des signaux par la mémoire : la case 30 est la boîte aux lettres ; le clone la lit en boucle avec LD, CMP, JZ et lit 0 ; l'original écrit 1 dedans avec SET @30 #1 ; le clone lit 1, JZ ne saute plus, il peint à son tour.](img/outil-messages.webp)
+> <!-- ws:anim {src: img/outil-messages.webm, chapters: img/outil-messages.vtt} -->
 
 > 🧰 **La case convenue** peut être écrasée par le bot. Choisis-la loin de sa zone.
 <!-- /ws:toolbox -->
@@ -189,6 +201,9 @@ Des cases où personne ne peut écrire. Y écrire plante le programme.
 > 🧰 La carte **les couloirs** a deux murs de six cases en travers de la mémoire, dessinés hachurés. Un programme qui écrit dans un mur plante : l'arène affiche « la case N est un mur ».
 
 > 🧰 Pour passer un mur sans planter, ton pointeur doit sauter par-dessus : `ADD r1 #7` avance de sept cases. Pour savoir où sont les murs, lis la grille avant de lancer.
+>
+> ![Les murs : la boucle peint les cases 7 à 17, puis ST r0 r1 écrit dans la case 18, un mur : planté ; quand r1 arrive à 18, ADD r1 #7 l'amène à 25, de l'autre côté du mur ; la ligne s'interrompt au mur et reprend après.](img/outil-murs.webp)
+> <!-- ws:anim {src: img/outil-murs.webm, chapters: img/outil-murs.vtt} -->
 
 > 🧰 `CMP r1 #N` puis `JZ` : quand le pointeur arrive à la case d'un mur, on saute à l'instruction qui l'enjambe.
 <!-- /ws:toolbox -->
@@ -213,6 +228,9 @@ Une zone qu'un seul programme écrit à la fois.
 > 🧰 Prendre le verrou : écrire ta couleur dans sa case, avec `SET @N r0` si tu connais son adresse depuis ton départ, ou `ST r0 r1` avec l'adresse dans `r1`.
 
 > 🧰 **Lâcher le verrou** : y écrire 0. L'autre peut alors le prendre.
+>
+> ![La zone à tenir : la case 40, première case de la zone encadrée, est le verrou ; SET @40 r0 y écrit ta couleur ; le bot écrit dans la case 42 : refusé, sans planter ; tant que le verrou vaut ta couleur, la zone est à toi ; y écrire 0 la rend libre.](img/outil-verrou.webp)
+> <!-- ws:anim {src: img/outil-verrou.webm, chapters: img/outil-verrou.vtt} -->
 
 > 🧰 Lire le verrou avant d'écrire : `LD r2 r1` puis `CMP r2 #0` ; `JNZ` tant qu'il n'est pas libre.
 <!-- /ws:toolbox -->

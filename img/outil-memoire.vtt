@@ -1,14 +1,14 @@
 WEBVTT
 
-00:00.000 --> 00:05.500
+00:00.000 --> 00:05.300
 64 cases, numérotées de 0 à 63
 
-00:05.500 --> 00:09.133
+00:05.300 --> 00:08.567
 une suite de cases, pliée en 4 lignes
 
-00:09.133 --> 00:12.533
-après la 63, la 0 : la mémoire est circulaire
+00:08.567 --> 00:16.567
+après la 63, la 0 : les cases forment un cercle
 
-00:12.533 --> 00:19.433
+00:16.567 --> 00:23.467
 une case contient un mot : un nombre, un opcode, un opérande
 

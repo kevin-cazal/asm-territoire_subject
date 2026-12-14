@@ -1,0 +1,11 @@
+WEBVTT
+
+00:00.000 --> 00:06.796
+ADD r1 #2 : le pointeur avance de deux cases
+
+00:06.796 --> 00:09.496
+une case sur deux
+
+00:09.496 --> 00:14.058
+ADD r1 #3 : une case sur trois
+

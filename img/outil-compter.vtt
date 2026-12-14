@@ -1,17 +1,17 @@
 WEBVTT
 
-00:00.000 --> 00:03.200
+00:00.000 --> 00:03.600
 r2 compte les tours qui restent
 
-00:03.200 --> 00:04.700
+00:03.600 --> 00:05.100
 DEC r2 : un tour de moins, sr est posé
 
-00:04.700 --> 00:07.400
+00:05.100 --> 00:07.800
 JNZ encore : sr n'a pas Z, on repart
 
-00:07.400 --> 00:09.300
+00:07.800 --> 00:09.700
 r2 vaut 0 : sr a Z
 
-00:09.300 --> 00:12.300
+00:09.700 --> 00:12.700
 JNZ encore ne saute pas : STP
 

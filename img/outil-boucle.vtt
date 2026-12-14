@@ -1,17 +1,17 @@
 WEBVTT
 
 00:00.000 --> 00:04.000
-r1 vaut 7 au départ : la taille de ton programme en cases
+r0 : ta couleur ; r1 : la taille de ton programme, la première case libre
 
 00:04.000 --> 00:05.600
 ST r0 r1 : peint la case r1
 
-00:05.600 --> 00:07.100
+00:05.600 --> 00:07.000
 INC r1 : l'adresse avance de 1
 
-00:07.100 --> 00:08.400
+00:07.000 --> 00:08.300
 JMP boucle : on recommence
 
-00:08.400 --> 00:15.888
+00:08.300 --> 00:15.791
 une ligne qui avance toute seule
 

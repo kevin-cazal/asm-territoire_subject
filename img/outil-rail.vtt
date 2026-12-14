@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00.000 --> 00:02.400
+trois morceaux, dans l'ordre du code
+
+00:02.400 --> 00:05.000
+un, puis JMP trois : le cadre bondit
+
+00:05.000 --> 00:07.200
+trois, puis JMP deux
+
+00:07.200 --> 00:10.400
+deux, puis STP : l'ordre était un, trois, deux
+

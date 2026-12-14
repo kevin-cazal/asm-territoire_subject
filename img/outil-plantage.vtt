@@ -3,12 +3,12 @@ WEBVTT
 00:00.000 --> 00:06.100
 la boucle fait le tour de la mémoire
 
-00:06.100 --> 00:09.500
+00:06.100 --> 00:09.200
 r1 vaut 64 : c'est la case 0, ton code
 
-00:09.500 --> 00:11.600
+00:09.200 --> 00:11.300
 planté : la case 0 contient 1, pas une instruction
 
-00:11.600 --> 00:17.600
+00:11.300 --> 00:17.300
 redémarrage : le code revient, 20 cycles plus tard
 

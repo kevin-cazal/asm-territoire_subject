@@ -6,7 +6,7 @@
 from manim import *
 from commun import *
 
-LIGNES = ["SET r2 #3", "encore:", "DEC r2", "JNZ encore", "STP"]
+LIGNES = ["SET r2 #3", "encore:", "  DEC r2", "  JNZ encore", "  STP"]
 
 
 class CompterEtSArreter(Scene):
@@ -14,8 +14,7 @@ class CompterEtSArreter(Scene):
         self.next_section("r2 compte les tours qui restent")
         t = titre("Compter, puis s'arrêter")
         prog = bloc_code(LIGNES, 30).move_to(LEFT * 3.8 + UP * 0.6)
-        r2 = ValueTracker(3)
-        cpt = Compteur("r2", r2.get_value, chiffres=1, legende=("tours", "restants")).scale(1.2).move_to(RIGHT * 2.2 + UP * 0.9)
+        regs = Registres([1, 11, 0, 0]).scale(1.1).move_to(RIGHT * 2.2 + UP * 0.9)
         sr_val = ["–"]
         def sr_text():
             v = sr_val[0]
@@ -23,17 +22,18 @@ class CompterEtSArreter(Scene):
         sr = always_redraw(lambda: sr_text().move_to(RIGHT * 5.2 + UP * 0.9))
         sr_leg = texte("l'état du dernier calcul", 20, DOUX).move_to(RIGHT * 5.2 + DOWN * 0.3)
         self.play(FadeIn(t), Write(prog), run_time=1.0)
-        self.add(cpt, sr, sr_leg)
+        self.play(FadeIn(regs), run_time=0.4)
+        self.add(sr, sr_leg)
         surl = surligne(prog[0])
         self.play(Create(surl), run_time=0.4)
         p = phrase("SET r2 #3 : trois tours à faire.")
-        self.play(FadeIn(p))
+        self.play(FadeIn(p), regs.maj(2, 3, ALERTE))
         self.wait(0.8)
 
         self.next_section("DEC r2 : un tour de moins, sr est posé")
         p2 = phrase("DEC r2 : r2 passe de 3 à 2. Le résultat n'est pas 0 : sr n'a pas Z.")
         self.play(FadeTransform(p, p2), surl.animate.become(surligne(prog[2])), run_time=0.4)
-        self.play(r2.animate.set_value(2), run_time=0.6)
+        self.play(regs.maj(2, 2, ALERTE), run_time=0.6)
         sr_val[0] = "–"
         self.wait(0.5)
 
@@ -42,14 +42,14 @@ class CompterEtSArreter(Scene):
         self.play(FadeTransform(p2, p3), surl.animate.become(surligne(prog[3])), run_time=0.4)
         self.wait(0.5)
         self.play(surl.animate.become(surligne(prog[1])), run_time=0.4)
-        self.play(surl.animate.become(surligne(prog[2])), r2.animate.set_value(1), run_time=0.5)
+        self.play(surl.animate.become(surligne(prog[2])), regs.maj(2, 1, ALERTE), run_time=0.5)
         self.play(surl.animate.become(surligne(prog[3])), run_time=0.3)
         self.play(surl.animate.become(surligne(prog[1])), run_time=0.3)
         self.wait(0.3)
 
         self.next_section("r2 vaut 0 : sr a Z")
         p4 = phrase("DEC r2 : r2 passe de 1 à 0. Le résultat est 0 : sr a Z.", ALERTE)
-        self.play(FadeTransform(p3, p4), surl.animate.become(surligne(prog[2])), r2.animate.set_value(0), run_time=0.6)
+        self.play(FadeTransform(p3, p4), surl.animate.become(surligne(prog[2])), regs.maj(2, 0, VERT), run_time=0.6)
         sr_val[0] = "Z"
         self.play(Indicate(sr, color=VERT, scale_factor=1.3), run_time=0.8)
         self.wait(0.5)
