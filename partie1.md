@@ -10,6 +10,7 @@ Les étapes se font dans l'ordre : les bases, puis les trois bots.
 
 - L'écran : la grille de 64 cases (les matchs contre les bots en auront 128), le code, les registres, les boutons Lancer, Pas à pas, Réinitialiser.
 - Au départ : `r0` = ta couleur, `r1` = la taille de ton programme en cases (la première case libre), `r2` = ton adresse de départ, `r3` = 0. `pc` = la case en cours, `sr` = l'état du dernier calcul (Z : zéro, N : négatif).
+- Un programme occupe au plus un quart de la mémoire : 16 cases sur 64, 32 sur 128, 64 sur 256. L'arène refuse un programme plus long.
 - Un programme donné à recopier, exécuté pas à pas : la case en cours, les registres qui changent.
 - Quiz : ce que fait une instruction, où est le programme dans la grille.
 
@@ -80,11 +81,12 @@ Les étapes se font dans l'ordre : les bases, puis les trois bots.
 ## Battre le bot 3
 <!-- ws: {type: exercise, id: bot-3, points: 200, validation: token, token_id: 3} -->
 
-- Le bot 3 écrase ton code avant de peindre : ton programme plante, redémarre, et le bot a pris de l'avance. Écraser le sien en premier.
+- À partir de ce match, les départs sont tirés au hasard : ton programme et le bot ne partent plus des cases 0 et 64, mais de deux cases à au moins un quart de mémoire l'une de l'autre. `r2` contient ton départ.
+- Le bot 3 lit la mémoire jusqu'à une case peinte par toi, écrase la fin de ton code et peint 80 cases par-dessus ta ligne : ton programme plante, redémarre, et le bot a pris de l'avance. Le trouver en premier : lire la mémoire avec `LD` jusqu'à une case de sa couleur ; son code est juste avant sa première case peinte (un mot de code se lit 0).
 - Notion : corruption mémoire ; un programme planté redémarre, et pendant ce temps il ne peint rien.
 - Validation : code de victoire.
 
-![Écraser le code du bot : le bot peint en boucle depuis la case 64 ; ton programme écrit 1 sur son ST ; quand le bot revient sur la case 65 il plante ; pendant 20 cycles il ne peint rien et tes cases restent ; il redémarre avec son code.](img/outil-corruption.webp)
+![Écraser le code du bot (dans cet exemple, le bot est parti de la case 64) : le bot peint en boucle depuis sa première case libre ; ton programme écrit 1 sur son ST ; quand le bot revient sur la case 65 il plante ; pendant 20 cycles il ne peint rien et tes cases restent ; il redémarre avec son code.](img/outil-corruption.webp)
 <!-- ws:anim {src: img/outil-corruption.webm, chapters: img/outil-corruption.vtt} -->
 
 ## Compter son territoire

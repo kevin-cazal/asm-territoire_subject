@@ -21,19 +21,26 @@ runtime:
   version: "dev1"
   title: "L'arène"
   # Ce que l'étape en cours règle dans l'arène (adaptateur asm-arena.js) : la durée du
-  # match et le bot, par nom d'étape. Les étapes bots prennent leur bot de token_id.
+  # match, le bot, la carte et les départs, par nom d'étape ; "*" vaut pour les étapes
+  # qui ne sont pas listées (la partie 2). Les étapes bots prennent leur bot de token_id.
   # La mémoire : petite (64 cases) pour les bases, moyenne (128) à partir des bots.
+  # Les départs : fixes (case 0, le bot au milieu) jusqu'au bot 2, tirés au hasard ensuite
+  # (Kevin, 14/12 : « au début on garde des cases départ fixes, on introduit
+  # progressivement les cases aléatoires »).
   params:
     steps:
-      "Découvrir l'arène": {memoire: petite, bot: 1}
-      "Peindre une case": {memoire: petite, bot: 1}
-      "Peindre plusieurs cases": {memoire: petite, bot: 1}
-      "La boucle qui peint": {memoire: petite, bot: 1}
-      "Le programme qui s'écrase lui-même": {memoire: petite, bot: 1}
-      "Premier match : le bot 1": {memoire: moyenne, cycles: 2000, bot: 1}
-      "Battre le bot 2": {memoire: moyenne, cycles: 2000, bot: 2}
-      "Battre le bot 3": {memoire: moyenne, cycles: 2000, bot: 3}
-      "Compter son territoire": {memoire: moyenne, bot: 1}
+      "*": {memoire: moyenne, cycles: 2000, carte: plaine, departs: hasard, bot: 2}
+      "Découvrir l'arène": {memoire: petite, bot: 1, departs: fixe}
+      "Peindre une case": {memoire: petite, bot: 1, departs: fixe}
+      "Peindre plusieurs cases": {memoire: petite, bot: 1, departs: fixe}
+      "La boucle qui peint": {memoire: petite, bot: 1, departs: fixe}
+      "Le programme qui s'écrase lui-même": {memoire: petite, bot: 1, departs: fixe}
+      "Premier match : le bot 1": {memoire: moyenne, cycles: 2000, bot: 1, departs: fixe}
+      "Battre le bot 2": {memoire: moyenne, cycles: 2000, bot: 2, departs: fixe}
+      "Battre le bot 3": {memoire: moyenne, cycles: 2000, bot: 3, departs: hasard}
+      "Compter son territoire": {memoire: moyenne, bot: 1, departs: fixe}
+      "Murs": {carte: couloirs}
+      "Zone à tenir": {carte: forteresse}
   pane:
     placement: side
     open: false
