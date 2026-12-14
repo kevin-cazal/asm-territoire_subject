@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00.000 --> 00:02.800
+SYS random : ton programme demande un nombre à la machine
+
+00:02.800 --> 00:06.099
+bloqué 4 cycles : il n'exécute rien, l'autre continue
+
+00:06.099 --> 00:08.299
+à la fin du blocage, r3 reçoit le nombre
+
+00:08.299 --> 00:13.099
+SET r1 r3, ST r0 r1 : la case tirée au hasard
+

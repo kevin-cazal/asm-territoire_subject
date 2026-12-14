@@ -56,6 +56,9 @@ Une instruction qui peint une bande de cases d'un coup.
 #### Boîte à outils
 
 > 🧰 **`SYS memset`** écrit `r0` dans `r2` cases à partir de l'adresse `r1`, deux cases par cycle. L'arène affiche « remplissage ». 32 cases au plus par appel.
+>
+> ![Remplissage : r1 donne l'adresse de départ de la bande, r2 le nombre de cases ; SYS memset bloque le programme onze cycles pendant que la machine écrit deux cases par cycle ; la bande passe la fin de la ligne de la grille : la mémoire est une ligne ; vingt cases en onze cycles.](img/outil-memset.webp)
+> <!-- ws:anim {src: img/outil-memset.webm, chapters: img/outil-memset.vtt} -->
 
 > 🧰 Pendant l'appel, le programme est bloqué : il n'exécute rien. Les cases s'écrivent quand même : c'est la machine qui copie, pas ton programme.
 
@@ -112,6 +115,9 @@ Un appel système : ton programme demande quelque chose à la machine, et reste 
 > ```
 >
 > Après ces deux lignes, `r1` contient une adresse au hasard.
+>
+> ![Un appel système bloque le programme : SYS random demande un nombre à la machine ; pendant quatre cycles le programme n'exécute rien et le bot continue de peindre ; à la fin du blocage r3 reçoit le nombre ; SET r1 r3 puis ST r0 r1 peignent la case tirée au hasard.](img/outil-sys.webp)
+> <!-- ws:anim {src: img/outil-sys.webm, chapters: img/outil-sys.vtt} -->
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -132,6 +138,9 @@ Un deuxième programme qui exécute ton code en même temps que toi.
 > 🧰 **`SYS fork`** crée un clone : un programme de ta couleur qui exécute le même code, à partir de l'instruction qui suit. Blocage : 20 cycles, le plus long des appels. L'arène affiche « clone » et un cadre pointillé pour le clone.
 
 > 🧰 Après l'appel, `r3` vaut 1 dans l'original et 0 dans le clone. C'est le seul moyen de savoir lequel des deux tu es : `CMP r3 #0` puis `JZ etiquette`.
+>
+> ![Un clone : SYS fork bloque vingt cycles, puis un deuxième cadre apparaît sur l'instruction qui suit ; r3 vaut 1 dans l'original et 0 dans le clone ; CMP r3 #0 puis JZ clone séparent les deux chemins ; chacun peint de son côté et chacun atteint STP.](img/outil-clone.webp)
+> <!-- ws:anim {src: img/outil-clone.webm, chapters: img/outil-clone.vtt} -->
 
 > 🧰 Quatre programmes au plus par couleur. Un clone qui plante ne redémarre pas. Un clone encore en cours à la fin du match rend toute ta couleur fautive : chacun doit atteindre `STP`.
 

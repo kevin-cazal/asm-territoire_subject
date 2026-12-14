@@ -117,14 +117,26 @@ class Memoire(VGroup):
         """Pose un programme à partir de la case i0, une case par mot : l'opcode en clair,
         les opérandes plus discrets. `lignes` : des chaînes comme « SET @4 r0 » (une
         étiquette seule n'occupe pas de case). Renvoie la première case libre."""
+        # première passe : la case de chaque étiquette, pour écrire les sauts en décalages
+        etiquettes, c = {}, 0
+        for l in lignes:
+            mots = l.replace(",", " ").split()
+            if mots and mots[0].endswith(":"):
+                etiquettes[mots[0][:-1].lower()] = c
+                mots = mots[1:]
+            c += len(mots)
         i = i0
         for l in lignes:
             mots = l.replace(",", " ").split()
-            if not mots or mots[0].endswith(":"):
-                mots = mots[1:] if mots else []
-                if not mots:
-                    continue
+            if mots and mots[0].endswith(":"):
+                mots = mots[1:]
+            if not mots:
+                continue
+            base = i - i0
             for k, mot in enumerate(mots):
+                if k > 0 and mots[0].upper().startswith("J") and mot.lower() in etiquettes:
+                    d = etiquettes[mot.lower()] - base
+                    mot = f"{d:+d}"
                 self.colorer(i, couleur).op(i, mot, BLANC if k == 0 else DOUX)
                 i += 1
         return i
@@ -155,10 +167,13 @@ class Registres(VGroup):
         self.add(self.fond, lignes, self.titre)
 
     def maj(self, i, v, couleur=BLANC):
-        """L'animation qui change la valeur de r{i}."""
+        """L'animation qui change la valeur de r{i} ; son libellé de départ s'efface,
+        comme dans l'arène : le programme a écrit dans le registre."""
         nouveau = code(str(v), self.taille, couleur).move_to(self.vals[i], aligned_edge=LEFT)
         ancien = self.vals[i]
         self.vals[i] = nouveau
+        if i < len(self.libs):
+            self.libs[i].set_opacity(0)
         return FadeTransform(ancien, nouveau)
 
 
