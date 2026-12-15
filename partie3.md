@@ -1,89 +1,234 @@
 # Mode libre
 <!-- ws: {type: chapter, topology: free} -->
 
-Un seul programme, une grande mémoire, un écran. Ton programme ne se bat plus : il affiche, il lit le clavier, il dessine. Les défis se font dans n'importe quel ordre. Chaque défi donne ses outils, un objectif, et ce que tu dois voir à l'écran ; il se valide par un code que donne l'encadrant.
-
-<!-- Brouillon du 15/12 (puces) : la machine du mode libre est à fixer sur la page à cocher « ASM Partie 3 mode libre ». Adresses, noms et appels système ci-dessous = la recommandation de cette page. -->
+Un seul programme, une grande mémoire, un écran. Ton programme ne se bat plus : il écrit sur l'écran, lit le clavier, colore des tuiles. Les défis se font dans n'importe quel ordre. Chaque défi donne ses outils, un objectif, et ce que tu dois voir à l'écran ; il se valide par un code que donne l'encadrant.
 
 ## La machine du mode libre
 
-- Une mémoire de 65 536 cases, ton programme en case 0 ; 4 096 cases de code au plus.
-- L'écran texte : 40 colonnes × 25 lignes à partir de la case `TEXTE` (61440). Une case contient le code d'un caractère : 65 = A, 32 = espace, 0 = rien.
-- L'écran de tuiles : 32 × 24 tuiles à partir de la case `TUILES` (62464). Une case contient la couleur de la tuile, sur 8 bits : RRRGGGBB, 224 = rouge, 28 = vert, 3 = bleu, 255 = blanc, 0 = noir.
-- Le clavier : la case `CLAVIER` (65520) contient le code de la dernière touche tapée, 0 quand rien ; la case `TOUCHES` (65521) contient les touches tenues, un bit chacune : 1 haut, 2 bas, 4 gauche, 8 droite, 16 espace.
-- Quatre appels système : `SYS lisc` (attend une touche, son code dans `r3`), `SYS lisn` (attend un nombre puis Entrée, dans `r3`), `SYS ecrisc` (écrit `r0` comme caractère au curseur), `SYS ecrisn` (écrit `r0` en décimal). `SYS image` attend la prochaine image de l'écran (30 par seconde).
-- Deux directives : `message: TXT "Bonjour"` pose les codes des lettres puis un 0 ; `NUM 3 1 4` pose des nombres. L'étiquette donne l'adresse : `SET r1 #message`.
-- Pas de match : le programme tourne jusqu'à `STP` ou jusqu'à Arrêter. Pas de bot, pas de « fautif ».
+Dans l'arène, le mode libre remplace le match : pas de bot, pas de cycles comptés, le programme tourne jusqu'à `STP` ou jusqu'à Pause.
+
+- La mémoire a 8192 cases, 128 par ligne. La grille les montre en couleurs ; zoome (molette ou bouton +) pour lire les mots.
+- Le début de la mémoire est l'écran et le clavier. Ton code est posé en case 2048 (`PROG`). Les adresses se comptent depuis la case 0 : `@5` est la case 5. `r1` contient la première case libre après ton code, `r2` vaut 0.
+- L'écran texte : 40 colonnes × 25 lignes à partir de la case 0 (`TEXTE`). Une case contient le code d'un caractère : 65 = A, 97 = a, 48 = 0, 32 = espace, 0 = rien. La machine tient un curseur : chaque caractère écrit avance le curseur, 10 va à la ligne, 8 efface le caractère d'avant ; en bas de l'écran, tout remonte d'une ligne.
+- L'écran de tuiles : 32 colonnes × 24 lignes à partir de la case 1024 (`TUILES`). Une case contient la couleur de sa tuile, de 0 à 15 : 0 noir, 1 bleu nuit, 2 prune, 3 vert foncé, 4 brun, 5 gris foncé, 6 gris clair, 7 blanc, 8 rouge, 9 orange, 10 jaune, 11 vert, 12 bleu, 13 lavande, 14 rose, 15 pêche.
+- Le clavier : clique sur l'écran, un cadre bleu apparaît, les touches vont au programme. La case 1792 (`CLAVIER`) contient le code de la dernière touche tapée, 0 quand rien. La case 1793 (`TOUCHES`) contient les touches tenues en ce moment, un bit chacune : 1 haut, 2 bas, 4 gauche, 8 droite, 16 espace.
+- Les noms `TEXTE`, `TUILES`, `CLAVIER`, `TOUCHES` et `PROG` s'écrivent à la place du nombre : `SET r1 #TUILES`.
+- Cinq appels système : `SYS ecrisc` écrit `r0` comme caractère au curseur ; `SYS ecrisn` écrit `r0` en décimal ; `SYS lisc` attend une touche et met son code dans `r3` ; `SYS lisn` attend un nombre tapé puis Entrée et le met dans `r3` ; `SYS image` attend la prochaine image de l'écran, il y en a 30 par seconde.
+- Deux directives posent des nombres dans la mémoire, après ton code : `TXT "Bonjour"` pose le code de chaque lettre puis un 0 ; `NUM 3 1 4` pose 3, 1 et 4. Une étiquette devant donne leur adresse : `message: TXT "Bonjour"` puis `SET r1 #message`. Les directives vont après le `STP` : le programme ne doit pas les exécuter.
 
 ## Texte
 
 ### Bonjour
 <!-- ws: {type: exercise, id: libre-bonjour, points: 100} -->
+<!-- étape de modelage : le programme est donné, il introduit TXT, LD jusqu'au 0 et SYS ecrisc -->
 
-- `TXT` pose la chaîne, une boucle lit chaque case avec `LD` et l'écrit avec `SYS ecrisc`, jusqu'au 0.
-- Notion : une chaîne est une suite de nombres qui finit par 0.
-- Réussi si : « Bonjour » est écrit sur l'écran texte, puis le programme affiche « arrêté (STP) ».
+Afficher un texte sur l'écran.
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **Une chaîne** est une suite de cases qui finit par un 0. `TXT "Bonjour"` la pose après ton code ; `SET r1 #message` met son adresse dans `r1`.
+
+> 🧰 **Afficher une chaîne** : lire la case `r1` avec `LD`, l'écrire avec `SYS ecrisc`, passer à la suivante, jusqu'au 0. Le programme à recopier :
+>
+> ```
+> SET r1 #message
+> boucle:
+>   LD r0 r1
+>   CMP r0 #0
+>   JZ fin
+>   SYS ecrisc
+>   INC r1
+>   JMP boucle
+> fin:
+>   STP
+> message:
+>   TXT "Bonjour"
+> ```
+
+> 🧰 `SET r0 #10` puis `SYS ecrisc` va à la ligne.
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
+**Ton objectif :** recopier le programme, le lancer, puis changer le texte et ajouter une deuxième ligne.
+
+**C'est réussi si :** l'écran texte montre ton texte sur deux lignes et le programme affiche « arrêté (STP) ».
 
 ### La longueur d'une chaîne
 <!-- ws: {type: exercise, id: libre-longueur, points: 150} -->
 
-- La même boucle, qui compte au lieu d'écrire, puis `SYS ecrisn` affiche le compte.
-- Notion : parcourir une suite jusqu'à son 0 final.
-- Réussi si : le nombre affiché est la longueur de la chaîne posée par `TXT`, pour deux chaînes différentes.
+Compter les lettres d'une chaîne, sans les afficher.
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **Compter** : un registre part de 0 et prend 1 de plus (`INC`) à chaque case lue qui n'est pas 0.
+
+> 🧰 **`SYS ecrisn`** écrit le nombre qui est dans `r0`, en décimal : 12 s'affiche « 12 ».
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
+**Ton objectif :** un programme qui parcourt une chaîne posée par `TXT`, compte ses lettres et affiche le nombre.
+
+**C'est réussi si :** l'écran montre le nombre de lettres de ta chaîne ; tu changes la chaîne, tu relances, le nombre change avec elle.
 
 ### L'écho
 <!-- ws: {type: exercise, id: libre-echo, points: 150} -->
 
-- `SYS lisc` attend une touche, `SYS ecrisc` l'écrit : ce que tu tapes apparaît, jusqu'à Entrée.
-- Notion : une lecture bloque le programme jusqu'à une touche.
-- Réussi si : chaque lettre tapée s'affiche, et Entrée arrête le programme.
+Afficher ce que tu tapes.
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **`SYS lisc`** bloque le programme jusqu'à une touche tapée, puis met son code dans `r3`. L'arène affiche « bloqué : lecture d'une touche » pendant l'attente. Clique sur l'écran avant de taper.
+
+> 🧰 **Entrée** a le code 10 : `CMP r3 #10` puis `JZ` sort de la boucle.
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
+**Ton objectif :** une boucle qui lit une touche et l'écrit, jusqu'à Entrée, puis s'arrête.
+
+**C'est réussi si :** chaque lettre que tu tapes apparaît sur l'écran texte, et Entrée affiche « arrêté (STP) ».
 
 ## Nombres
 
 ### Le double
 <!-- ws: {type: exercise, id: libre-double, points: 100} -->
 
-- `SYS lisn` lit un nombre tapé, `ADD` le double, `SYS ecrisn` l'écrit.
-- Réussi si : tu tapes 21 puis Entrée, l'écran montre 42.
+Lire un nombre, répondre.
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **`SYS lisn`** bloque le programme jusqu'à un nombre tapé puis Entrée ; les chiffres s'affichent au curseur pendant la frappe, le nombre arrive dans `r3`.
+
+> 🧰 **Doubler** : `ADD r0 r0` ajoute `r0` à lui-même.
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
+**Ton objectif :** un programme qui lit un nombre et affiche son double sur la ligne suivante.
+
+**C'est réussi si :** tu tapes 21 puis Entrée, l'écran montre 42 en dessous, et le programme affiche « arrêté (STP) ».
 
 ### Compte à rebours
 <!-- ws: {type: exercise, id: libre-rebours, points: 150} -->
 
-- Écrire 10, 9, … 0 à la ligne, un nombre par seconde : `SYS ecrisn`, 10 dans `r0` puis `SYS ecrisc` pour la ligne, et trente `SYS image` entre deux nombres.
-- Notion : le temps se compte en images.
-- Réussi si : les nombres descendent de 10 à 0, à peu près un par seconde, puis « arrêté (STP) ».
+Afficher 10, 9, 8 … 0, un nombre par seconde.
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **`SYS image`** bloque le programme jusqu'à la prochaine image de l'écran. Il y a 30 images par seconde : trente `SYS image` font une seconde. Une boucle qui appelle `SYS image` trente fois, c'est une attente d'une seconde.
+
+> 🧰 **Un nombre par ligne** : `SYS ecrisn`, puis 10 dans `r0` et `SYS ecrisc`.
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
+**Ton objectif :** un programme qui affiche 10, puis 9, puis … 0, une ligne par nombre et une seconde entre deux nombres, puis s'arrête.
+
+**C'est réussi si :** les nombres descendent de 10 à 0 au rythme d'un par seconde, puis le programme affiche « arrêté (STP) ».
 
 ## Tuiles
 
 ### Un carré de couleur
 <!-- ws: {type: exercise, id: libre-carre, points: 100} -->
 
-- `ST` écrit une couleur dans les cases de `TUILES` : une ligne de 32 cases, un carré de 8 × 8 est huit lignes de 8 cases.
-- Notion : l'écran est une mémoire, une ligne d'écran est une suite de cases.
-- Réussi si : un carré rouge de 8 tuiles de côté apparaît, avec un coin en haut à gauche.
+Colorer des tuiles.
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **Une tuile** est une case à partir de `TUILES` (1024) : la tuile de la colonne x et de la ligne y est la case 1024 + 32 × y + x. Écrire 8 dedans la rend rouge.
+
+> 🧰 **Une ligne de tuiles** : `ST r0 r1` puis `INC r1`, en boucle. **La ligne suivante** est 32 cases plus loin : `ADD r1 #32` depuis le début de la ligne.
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
+**Ton objectif :** un carré rouge de 8 tuiles de côté dont le coin est en haut à gauche de l'écran de tuiles.
+
+**C'est réussi si :** l'écran de tuiles montre un carré rouge de 8 × 8 en haut à gauche, rien d'autre.
 
 ### Le dégradé
 <!-- ws: {type: exercise, id: libre-degrade, points: 150} -->
 
-- Une boucle écrit 0, 1, 2 … 255 dans les 256 premières cases de `TUILES` : huit lignes de 32 tuiles.
-- Notion : la couleur est un nombre, RRRGGGBB.
-- Réussi si : les huit premières lignes montrent toutes les couleurs, du noir au blanc.
+Toutes les couleurs sur une ligne.
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **Les 16 couleurs** sont les nombres de 0 à 15. Une boucle qui écrit un registre dans une tuile puis l'incrémente pose une couleur par tuile.
+
+> 🧰 **Au-delà de 15**, une couleur recommence : 16 est noir comme 0, 17 est bleu nuit comme 1.
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
+**Ton objectif :** la première ligne de l'écran de tuiles montre les 16 couleurs dans l'ordre, deux tuiles par couleur.
+
+**C'est réussi si :** la ligne du haut va du noir à la pêche en 16 bandes de deux tuiles, dans l'ordre des nombres.
 
 ### Le curseur
 <!-- ws: {type: exercise, id: libre-curseur, points: 200} -->
 
-- Une tuile blanche ; à chaque image, lire `TOUCHES`, effacer la tuile, changer sa position selon les bits, la redessiner.
-- Notion : une boucle de jeu : lire, calculer, dessiner, attendre l'image.
-- Réussi si : la tuile suit les flèches sans laisser de trace, et ne sort pas de l'écran.
+Une tuile que les flèches déplacent.
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **Les touches tenues** sont dans la case `TOUCHES` (1793) : 1 haut, 2 bas, 4 gauche, 8 droite, 16 espace. Plusieurs touches tenues s'additionnent : haut et droite font 9.
+
+> 🧰 **Lire un bit** : `LD r2 r1` avec `TOUCHES` dans `r1`, puis `SUB r2 #8` ; `JLT` saute si le résultat est négatif, donc si la touche droite n'est pas tenue… à condition d'avoir retiré les bits plus grands avant. Le plus simple : tester les touches de la plus grande à la plus petite, en retirant le bit à chaque fois qu'il est présent.
+
+> 🧰 **La boucle d'un jeu** : effacer la tuile (écrire 0), lire `TOUCHES`, changer la position, dessiner la tuile (écrire une couleur), `SYS image`, recommencer.
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
+**Ton objectif :** une tuile blanche qui se déplace d'une case par image dans la direction des flèches tenues.
+
+**C'est réussi si :** la tuile suit les flèches sans laisser de trace derrière elle, et le programme tourne tant que tu ne cliques pas sur Pause.
 
 ## Jeu
 
 ### L'oiseau
 <!-- ws: {type: exercise, id: libre-oiseau, points: 400, requires: [libre-curseur]} -->
 
-- Demande d'avoir fait Le curseur. Une tuile jaune qui tombe d'une ligne toutes les quatre images ; espace la fait monter de trois lignes ; un mur de tuiles vertes avec un trou avance d'une colonne par image depuis la droite ; toucher le mur arrête le jeu ; le nombre de murs passés s'écrit sur l'écran texte.
-- Notion : un état (position, vitesse, score) tenu dans des cases de la mémoire, mis à jour à chaque image.
-- Réussi si : l'oiseau tombe et saute à la barre espace, un mur passe, le score monte, et toucher un mur affiche « arrêté (STP) ».
+Demande d'avoir fait Le curseur. Un oiseau qui tombe, un mur qui avance, la barre espace pour sauter.
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **L'état du jeu** tient dans des cases : la ligne de l'oiseau, la colonne du mur, la ligne du trou, le score. `NUM 12 31 10 0` les pose après le code, une étiquette devant donne leur adresse ; `LD` les lit, `ST` les change.
+
+> 🧰 **La gravité** : toutes les quatre images, la ligne de l'oiseau augmente de 1. **Le saut** : quand le bit 16 de `TOUCHES` est présent, la ligne diminue de 3.
+
+> 🧰 **Le mur** : une colonne de tuiles vertes, sauf trois tuiles de trou. À chaque image, effacer la colonne, retirer 1 à la colonne du mur, redessiner ; quand la colonne passe 0, le mur repart de 31 et le score prend 1.
+
+> 🧰 **Toucher le mur** : quand la colonne du mur est celle de l'oiseau et que sa ligne n'est pas dans le trou, le jeu s'arrête : `STP`.
+
+> 🧰 **Le score** s'écrit sur l'écran texte : `SYS ecrisn`, après avoir remis le curseur au début avec un saut de ligne ou en écrivant directement dans les cases de `TEXTE`.
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
+**Ton objectif :** l'oiseau (une tuile jaune, colonne 4) tombe d'une ligne toutes les quatre images, espace le fait monter de trois lignes, un mur vert avec un trou de trois tuiles avance d'une colonne par image depuis la droite ; toucher le mur arrête le jeu ; le nombre de murs passés s'affiche.
+
+**C'est réussi si :** l'oiseau tombe et saute à la barre espace, un mur passe, le score monte d'un, et toucher un mur affiche « arrêté (STP) ».
 
 # Fin de la partie 3
 

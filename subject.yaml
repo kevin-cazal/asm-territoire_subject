@@ -29,7 +29,7 @@ runtime:
   # progressivement les cases aléatoires »).
   params:
     steps:
-      "*": {memoire: moyenne, cycles: 2000, carte: plaine, departs: hasard, bot: 2}
+      "*": {memoire: moyenne, cycles: 2000, carte: plaine, departs: hasard, bot: 2, mode: match}
       "Découvrir l'arène": {memoire: petite, bot: 1, departs: fixe}
       "Peindre une case": {memoire: petite, bot: 1, departs: fixe}
       "Peindre plusieurs cases": {memoire: petite, bot: 1, departs: fixe}
@@ -41,6 +41,16 @@ runtime:
       "Compter son territoire": {memoire: moyenne, bot: 1, departs: fixe}
       "Murs": {carte: couloirs}
       "Zone à tenir": {carte: forteresse}
+      # la partie 3 : le mode libre (un programme, l'écran et le clavier)
+      "Bonjour": {mode: libre}
+      "La longueur d'une chaîne": {mode: libre}
+      "L'écho": {mode: libre}
+      "Le double": {mode: libre}
+      "Compte à rebours": {mode: libre}
+      "Un carré de couleur": {mode: libre}
+      "Le dégradé": {mode: libre}
+      "Le curseur": {mode: libre}
+      "L'oiseau": {mode: libre}
   pane:
     placement: side
     open: false
