@@ -82,7 +82,7 @@ Les étapes se font dans l'ordre : les bases, puis les trois bots.
 <!-- ws: {type: exercise, id: bot-3, points: 200, validation: token, token_id: 3} -->
 
 - À partir de ce match, les départs sont tirés au hasard : ton programme et le bot ne partent plus des cases 0 et 64, mais de deux cases à au moins un quart de mémoire l'une de l'autre. `r2` contient ton départ.
-- Le bot 3 lit la mémoire jusqu'à une case peinte par toi, écrase la fin de ton code et peint 80 cases par-dessus ta ligne : ton programme plante, redémarre, et le bot a pris de l'avance. Le trouver en premier : lire la mémoire avec `LD` jusqu'à une case de sa couleur ; son code est juste avant sa première case peinte (un mot de code se lit 0).
+- Le bot 3 lit la mémoire jusqu'à une case peinte par toi, écrase la fin de ton code et peint 80 cases par-dessus ta ligne : ton programme plante, redémarre, et le bot a pris de l'avance. Le trouver en premier : lire la mémoire avec `LD` jusqu'à une case de sa couleur ; son code est juste avant sa première case peinte (une case de code ne vaut jamais 0 : un opcode se lit par son numéro, SET = −1, INC = −2…).
 - Notion : corruption mémoire ; un programme planté redémarre, et pendant ce temps il ne peint rien.
 - Validation : code de victoire.
 
