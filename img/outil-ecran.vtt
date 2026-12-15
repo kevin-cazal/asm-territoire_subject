@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00.000 --> 00:03.000
+l'écran de tuiles : les cases à partir de 1024
+
+00:03.000 --> 00:06.500
+ST r0 r1 : la case 1024 prend 8, la première tuile devient rouge
+
+00:06.500 --> 00:08.900
+INC r1 : la case 1025, la tuile d'à côté
+
+00:08.900 --> 00:12.731
+32 cases plus loin : la tuile du dessous
+
+00:12.731 --> 00:15.231
+l'écran texte : les cases à partir de 0
+

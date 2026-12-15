@@ -1,0 +1,11 @@
+WEBVTT
+
+00:00.000 --> 00:05.433
+TXT pose les codes des lettres, puis un 0
+
+00:05.433 --> 00:16.595
+LD lit la case, SYS putc écrit la lettre
+
+00:16.595 --> 00:20.295
+la case qui vaut 0 : la fin de la chaîne
+

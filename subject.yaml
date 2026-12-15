@@ -29,7 +29,8 @@ runtime:
   # progressivement les cases aléatoires »).
   params:
     steps:
-      "*": {memoire: moyenne, cycles: 2000, carte: plaine, departs: hasard, bot: 2, mode: match}
+      # la partie 2 en grande mémoire (256 cases : 64 cases de code, les clones et les signaux y tiennent)
+      "*": {memoire: grande, cycles: 2000, carte: plaine, departs: hasard, bot: 2, mode: match}
       "Découvrir l'arène": {memoire: petite, bot: 1, departs: fixe}
       "Peindre une case": {memoire: petite, bot: 1, departs: fixe}
       "Peindre plusieurs cases": {memoire: petite, bot: 1, departs: fixe}
@@ -38,7 +39,7 @@ runtime:
       "Premier match : le bot 1": {memoire: moyenne, cycles: 2000, bot: 1, departs: fixe}
       "Battre le bot 2": {memoire: moyenne, cycles: 2000, bot: 2, departs: fixe}
       "Battre le bot 3": {memoire: moyenne, cycles: 2000, bot: 3, departs: hasard}
-      "Compter son territoire": {memoire: moyenne, bot: 1, departs: fixe}
+      "Compter son territoire": {memoire: grande, bot: 1, departs: fixe}
       "Murs": {carte: couloirs}
       "Zone à tenir": {carte: forteresse}
       # la partie 3 : le mode libre (un programme, l'écran et le clavier)

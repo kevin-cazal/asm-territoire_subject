@@ -250,19 +250,21 @@ Le même programme sur une autre grille.
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🧰 Trois cartes : **la plaine** (sans mur), **les couloirs** (deux murs), **la forteresse** (une zone à tenir). Trois tailles : 64, 128 ou 256 cases. L'étape ou le tournoi les fixe ; les deux départs sont tirés au hasard, à au moins un quart de mémoire l'un de l'autre. Un programme occupe au plus un quart de la mémoire.
+> 🧰 Trois cartes : **la plaine** (sans mur), **les couloirs** (deux murs), **la forteresse** (une zone à tenir). Trois tailles : 64, 128 ou 256 cases. Les menus **Mémoire** et **Carte** de l'arène les changent ; le tournoi les fixe ; les deux départs sont tirés au hasard, à au moins un quart de mémoire l'un de l'autre. Un programme occupe au plus un quart de la mémoire : 16, 32 ou 64 cases.
 
 > 🧰 Un programme qui ne compte sur aucune adresse fixe marche sur toutes les tailles : `r1` (la taille de ton code), `r2` (ton départ) et `LD` suffisent pour s'orienter.
 
 > 🧰 **Trouver le bot** : lis la mémoire avec `LD` depuis ta première case libre jusqu'à une case de sa couleur ; son code est juste avant sa première case peinte. Pour trouver la taille de la mémoire : elle n'est dans aucun registre ; compte les cases de la grille, ou teste avec `CMP`.
+
+> 🧰 **Écraser le code d'un programme en cours** le fait planter puis redémarrer : il repeint ses cases par-dessus les tiennes. Un programme arrêté (STP) ne redémarre pas. Une boucle qui compte à vide (`DEC`, `JNZ`) fait attendre : cent tours, c'est deux cents cycles.
 <!-- /ws:toolbox -->
 
 #### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** un seul programme, sans le changer, qui gagne contre le bot 2 sur la plaine en 64 cases, en 128 cases et en 256 cases.
+**Ton objectif :** un seul programme, sans le changer, qui gagne contre le bot 2 sur la plaine en 128 cases et en 256 cases.
 
-**C'est réussi si :** les trois matchs affichent « a gagné » pour toi, avec le même programme collé trois fois.
+**C'est réussi si :** les deux matchs affichent « a gagné » pour toi, avec le même programme, en changeant seulement le menu Mémoire.
 
 # Fin de la partie 2
 
