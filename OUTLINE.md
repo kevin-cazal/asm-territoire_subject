@@ -154,3 +154,10 @@ entrées demandent d'en avoir fait une autre avant.
 - Les codes de validation (mot + 4 chiffres) et `checkpoint_codes.yaml.gpg`.
 - Les animations (manim) : adresse relative, la boucle qui peint, le plantage, l'ordonnanceur.
 - Dépôt du sujet, `subject.yaml`, lint, instance ealab.
+
+## Partie 3 — Mode libre (menu libre, brouillon du 15/12)
+
+- Un seul programme, une mémoire de 65 536 cases (4 096 cases de code au plus), un écran texte 40 × 25 (police ASCII intégrée) et un écran de tuiles 32 × 24 en couleurs 8 bits (RRRGGGBB), mappés en fin de mémoire ; le clavier dans deux cases (dernière touche tapée, touches tenues).
+- Appels système : lisc, lisn, ecrisc, ecrisn, image (attendre la prochaine image). Directives TXT et NUM.
+- Défis dans n'importe quel ordre : Bonjour, La longueur d'une chaîne, L'écho, Le double, Compte à rebours, Un carré de couleur, Le dégradé, Le curseur, L'oiseau (jeu).
+- La machine est à fixer sur la page à cocher « ASM Partie 3 mode libre » ; le runtime n'a encore ni écran ni clavier.
