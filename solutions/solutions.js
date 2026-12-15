@@ -164,29 +164,42 @@ export const SOLUTIONS = [
     { nom: "une boucle sur 32 tuiles, la couleur avance une fois sur deux", source: L(
       "SET r1 #TUILES", "SET r0 #0", "SET r2 #16", "b:", "ST r0 r1", "INC r1", "ST r0 r1", "INC r1", "INC r0", "DEC r2", "JNZ b", "STP") },
   ] },
+  { id: "libre-sprite", titre: "Le sprite", libre: true, variantes: [
+    { nom: "naïf : trois SYS sprite à la suite (dessiner, effacer avec 0, redessiner)", source: L(
+      "SET r0 #10", "SET r1 #dessin", "SET r2 #8", "SET r3 #TUILES", "ADD r3 #268",
+      "SYS sprite", "SET r0 #0", "SYS sprite", "SET r0 #10", "SET r3 #TUILES", "SYS sprite", "STP",
+      "dessin:", "BIN 00011000", "BIN 00111100", "BIN 01111110", "BIN 11111111", "BIN 00011000", "BIN 00011000", "BIN 00011000", "BIN 00011000") },
+    { nom: "l'adresse du coin calculée (32 × y + x) et une pause d'une seconde entre les deux", source: L(
+      "SET r0 #12", "SET r1 #dessin", "SET r2 #8", "SET r3 #TUILES", "ADD r3 #268", "SYS sprite",
+      "SET r2 #30", "a:", "SYS vsync", "DEC r2", "JNZ a",
+      "SET r0 #0", "SET r2 #8", "SYS sprite", "SET r3 #TUILES", "ADD r3 #536", "SET r0 #12", "SYS sprite", "STP",
+      "dessin:", "BIN 10000001", "BIN 01000010", "BIN 00100100", "BIN 00011000", "BIN 00011000", "BIN 00100100", "BIN 01000010", "BIN 10000001") },
+  ] },
   { id: "libre-curseur", titre: "Le curseur", libre: true, variantes: [
-    { nom: "naïf : une touche à la fois (CMP avec 1, 2, 4, 8)", source: L(
-      "SET r1 #TUILES", "ADD r1 #400",
-      "jeu:", "SET r0 #0", "ST r0 r1", "SET r2 #TOUCHES", "LD r3 r2",
-      "CMP r3 #8", "JNZ pasd", "INC r1", "pasd:", "CMP r3 #4", "JNZ pasg", "DEC r1", "pasg:",
-      "CMP r3 #2", "JNZ pasb", "ADD r1 #32", "pasb:", "CMP r3 #1", "JNZ pash", "SUB r1 #32", "pash:",
-      "SET r0 #7", "ST r0 r1", "SYS vsync", "JMP jeu") },
+    { nom: "naïf : une touche à la fois (CMP avec 1, 2, 4, 8), r3 est la case du coin", source: L(
+      "SET r3 #TUILES", "ADD r3 #268",
+      "jeu:", "SET r0 #0", "SET r1 #fleche", "SET r2 #8", "SYS sprite", "SET r1 #TOUCHES", "LD r2 r1",
+      "CMP r2 #8", "JNZ pasd", "INC r3", "pasd:", "CMP r2 #4", "JNZ pasg", "DEC r3", "pasg:",
+      "CMP r2 #2", "JNZ pasb", "ADD r3 #32", "pasb:", "CMP r2 #1", "JNZ pash", "SUB r3 #32", "pash:",
+      "SET r0 #7", "SET r1 #fleche", "SET r2 #8", "SYS sprite", "SYS vsync", "JMP jeu",
+      "fleche:", "BIN 00011000", "BIN 00111100", "BIN 01111110", "BIN 11111111", "BIN 00011000", "BIN 00011000", "BIN 00011000", "BIN 00011000") },
     { nom: "les bits testés du plus grand au plus petit (plusieurs touches)", source: L(
-      "SET r1 #TUILES", "ADD r1 #400",
-      "jeu:", "SET r0 #0", "ST r0 r1", "SET r2 #TOUCHES", "LD r3 r2",
-      "SUB r3 #16", "JLT pase", "JMP d", "pase:", "ADD r3 #16",
-      "d:", "SUB r3 #8", "JLT pasd", "INC r1", "JMP g", "pasd:", "ADD r3 #8",
-      "g:", "SUB r3 #4", "JLT pasg", "DEC r1", "JMP b", "pasg:", "ADD r3 #4",
-      "b:", "SUB r3 #2", "JLT pasb", "ADD r1 #32", "JMP h", "pasb:", "ADD r3 #2",
-      "h:", "SUB r3 #1", "JLT pash", "SUB r1 #32", "pash:",
-      "SET r0 #7", "ST r0 r1", "SYS vsync", "JMP jeu") },
+      "SET r3 #TUILES", "ADD r3 #268",
+      "jeu:", "SET r0 #0", "SET r1 #fleche", "SET r2 #8", "SYS sprite", "SET r1 #TOUCHES", "LD r2 r1",
+      "SUB r2 #16", "JLT pase", "JMP d", "pase:", "ADD r2 #16",
+      "d:", "SUB r2 #8", "JLT pasd", "INC r3", "JMP g", "pasd:", "ADD r2 #8",
+      "g:", "SUB r2 #4", "JLT pasg", "DEC r3", "JMP b", "pasg:", "ADD r2 #4",
+      "b:", "SUB r2 #2", "JLT pasb", "ADD r3 #32", "JMP h", "pasb:", "ADD r2 #2",
+      "h:", "SUB r2 #1", "JLT pash", "SUB r3 #32", "pash:",
+      "SET r0 #7", "SET r1 #fleche", "SET r2 #8", "SYS sprite", "SYS vsync", "JMP jeu",
+      "fleche:", "BIN 00011000", "BIN 00111100", "BIN 01111110", "BIN 11111111", "BIN 00011000", "BIN 00011000", "BIN 00011000", "BIN 00011000") },
   ] },
   { id: "libre-oiseau", titre: "L'oiseau", libre: true, variantes: [
-    { nom: "l'état en mémoire (NUM) : ligne, mur, trou, score, compte d'images", source: L(
+    { nom: "l'état en mémoire (NUM) : case de l'oiseau, mur, trou, score, compte d'images ; l'oiseau est un sprite", source: L(
       // l'oiseau en colonne 4 ; etat: ligne de l'oiseau, colonne du mur, ligne du trou, score, images depuis la chute
       "jeu:",
-      // effacer l'oiseau et le mur
-      "SET r1 #oiseau", "LD r2 r1", "SET r0 #0", "SET r1 r2", "ST r0 r1",      // r2 = case de l'oiseau
+      // effacer l'oiseau (un sprite) et le mur
+      "SET r1 #oiseau", "LD r3 r1", "SET r0 #0", "SET r1 #img", "SET r2 #8", "SYS sprite",
       "SET r1 #mur", "LD r3 r1", "SET r0 #0", "SET r2 #24", "e:", "ST r0 r3", "ADD r3 #32", "DEC r2", "JNZ e",
       // le mur avance ; passé 0 : repart de 31, score + 1
       "SET r1 #mur", "LD r3 r1", "SUB r3 #1", "CMP r3 #TUILES", "JGE murok",
@@ -194,23 +207,24 @@ export const SOLUTIONS = [
       "murok:", "SET r1 #mur", "ST r3 r1",
       // la gravité : toutes les quatre images, une ligne de plus
       "SET r1 #compte", "LD r2 r1", "INC r2", "ST r2 r1", "CMP r2 #4", "JNZ saut",
-      "SET r2 #0", "ST r2 r1", "SET r1 #oiseau", "LD r2 r1", "ADD r2 #32", "ST r2 r1",
+      "SET r2 #0", "ST r2 r1", "SET r1 #oiseau", "LD r2 r1", "ADD r2 #32", "CMP r2 #TUILES", "JLT saut", "SUB r2 #TUILES", "CMP r2 #512", "JGE saut", "ADD r2 #TUILES", "ST r2 r1",
       // le saut : espace tenu, trois lignes plus haut
-      "saut:", "SET r1 #TOUCHES", "LD r3 r1", "SUB r3 #16", "JLT dessin", "SET r1 #oiseau", "LD r2 r1", "SUB r2 #96", "ST r2 r1",
+      "saut:", "SET r1 #TOUCHES", "LD r3 r1", "SUB r3 #16", "JLT dessin", "SET r1 #oiseau", "LD r2 r1", "SUB r2 #96", "CMP r2 #TUILES", "JLT dessin", "ST r2 r1",
       // dessiner le mur (vert, 11) sauf le trou (trois tuiles depuis la ligne du trou), puis l'oiseau (jaune, 10)
       "dessin:", "SET r1 #mur", "LD r3 r1", "SET r0 #11", "SET r2 #24", "m:", "ST r0 r3", "ADD r3 #32", "DEC r2", "JNZ m",
       "SET r1 #mur", "LD r3 r1", "SET r1 #trou", "LD r2 r1", "t:", "CMP r2 #0", "JZ trouok", "ADD r3 #32", "DEC r2", "JMP t", "trouok:",
-      "SET r0 #0", "ST r0 r3", "ADD r3 #32", "ST r0 r3", "ADD r3 #32", "ST r0 r3",
-      "SET r1 #oiseau", "LD r2 r1", "SET r0 #10", "SET r1 r2", "ST r0 r1",
+      "SET r2 #10", "tr:", "SET r0 #0", "ST r0 r3", "ADD r3 #32", "DEC r2", "JNZ tr",
+      "SET r1 #oiseau", "LD r3 r1", "SET r0 #10", "SET r1 #img", "SET r2 #8", "SYS sprite",
       // le score sur l'écran texte, puis l'image suivante
       "SET r0 #10", "SYS putc", "SET r1 #score", "LD r0 r1", "SYS putn",
       "SYS vsync",
-      // la collision : la colonne du mur est 4 et l'oiseau n'est pas dans le trou → STP
-      "SET r1 #mur", "LD r3 r1", "SUB r3 #TUILES", "CMP r3 #4", "JNZ jeu",
+      // la collision : la colonne du mur est entre 4 et 11 (les huit tuiles de l'oiseau) et l'oiseau déborde du trou → STP
+      "SET r1 #mur", "LD r3 r1", "SUB r3 #TUILES", "CMP r3 #4", "JLT jeu", "CMP r3 #12", "JGE jeu",
       "SET r1 #oiseau", "LD r2 r1", "SUB r2 #TUILES", "SUB r2 #4",      // r2 = 32 × ligne de l'oiseau
       "SET r1 #trou", "LD r3 r1", "SET r1 #0", "mult:", "CMP r3 #0", "JZ multok", "ADD r1 #32", "DEC r3", "JMP mult", "multok:",
-      "SUB r2 r1", "JLT fin", "CMP r2 #96", "JGE fin", "JMP jeu",
+      "SUB r2 r1", "JLT fin", "CMP r2 #64", "JGE fin", "JMP jeu",       // l'oiseau (8 lignes) doit tenir dans le trou (10 lignes)
       "fin:", "STP",
-      "oiseau:", "NUM 1412", "mur:", "NUM 1055", "trou:", "NUM 10", "score:", "NUM 0", "compte:", "NUM 0") },
+      "oiseau:", "NUM 1412", "mur:", "NUM 1055", "trou:", "NUM 8", "score:", "NUM 0", "compte:", "NUM 0",
+      "img:", "BIN 00000000", "BIN 00011000", "BIN 00111100", "BIN 01111110", "BIN 11111111", "BIN 00111100", "BIN 00100100", "BIN 01000010") },
   ] },
 ];

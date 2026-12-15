@@ -12,6 +12,9 @@ INC r1 : la case 1025, la tuile d'à côté
 00:08.900 --> 00:12.731
 32 cases plus loin : la tuile du dessous
 
-00:12.731 --> 00:15.231
+00:12.731 --> 00:14.831
 l'écran texte : les cases à partir de 0
+
+00:14.831 --> 00:22.031
+un sprite : des cases qui se suivent, une ligne de huit tuiles chacune
 

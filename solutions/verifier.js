@@ -90,18 +90,30 @@ const CRITERES = {
   "libre-rebours": (s) => { const { a, p } = libre(s, { images: 400 }); ok(p.state === "stopped", p.state); for (let k = 0; k <= 10; k++) ok(texte(a, k) === String(10 - k), `ligne ${k} : « ${texte(a, k)} »`); const n = a.events.filter((e) => e.kind === "syscall" && e.detail === "vsync").length; ok(n >= 300, `${n} images attendues`); },
   "libre-carre": (s) => { const { a, p } = libre(s); ok(p.state === "stopped", p.state); for (let y = 0; y < 24; y++) for (let x = 0; x < 32; x++) ok(tuile(a, x, y) === (x < 8 && y < 8 ? 8 : 0), `tuile ${x},${y} = ${tuile(a, x, y)}`); },
   "libre-degrade": (s) => { const { a, p } = libre(s); ok(p.state === "stopped", p.state); for (let x = 0; x < 32; x++) ok(tuile(a, x, 0) === Math.floor(x / 2), `tuile ${x} = ${tuile(a, x, 0)}`); },
+  "libre-sprite": (s) => {
+    const { a, p } = libre(s, { images: 120 }); ok(p.state === "stopped", p.state);
+    const n = a.events.filter((e) => e.kind === "syscall" && e.detail === "sprite").length; ok(n >= 3, `${n} SYS sprite`);
+    const peintes = []; for (let i = 0; i < 768; i++) if (a.cells[LIBRE.TUILES + i]) peintes.push(i);
+    ok(peintes.length >= 8 && peintes.length <= 64, `${peintes.length} tuiles peintes à la fin`);
+    const xs = peintes.map((i) => i % 32), ys = peintes.map((i) => Math.floor(i / 32));
+    ok(Math.max(...xs) - Math.min(...xs) < 8 && Math.max(...ys) - Math.min(...ys) < 8, "les tuiles finales ne tiennent pas dans un carré de 8 : le sprite du milieu n'est pas effacé");
+    ok(Math.min(...xs) <= 1 || Math.max(...xs) >= 30 || Math.min(...ys) <= 1 || Math.max(...ys) >= 22, "le sprite final n'est pas dans un coin");
+  },
   "libre-curseur": (s) => {
     const { a, p } = libre(s, { images: 12, tenues: 8, tenuesDes: 2 });    // droite tenue à partir de la 3e image
     ok(p.state === "running" || p.state === "blocked", p.state);
     const blanches = []; for (let i = 0; i < 768; i++) if (a.cells[LIBRE.TUILES + i] === 7) blanches.push(i);
-    ok(blanches.length === 1, `${blanches.length} tuile(s) blanche(s)`);
-    ok(blanches[0] % 32 >= 8, `la tuile est en colonne ${blanches[0] % 32} : elle n'a pas suivi la flèche droite`);
+    ok(blanches.length >= 8 && blanches.length <= 64, `${blanches.length} tuile(s) blanche(s) : pas un sprite, ou une traînée`);
+    const xs = blanches.map((i) => i % 32);
+    ok(Math.max(...xs) - Math.min(...xs) < 8, "une traînée : le sprite n'est pas effacé");
+    ok(Math.min(...xs) >= 10, `le sprite commence en colonne ${Math.min(...xs)} : il n'a pas suivi la flèche droite`);
   },
   "libre-oiseau": (s) => {
     const { a, p } = libre(s, { images: 600, parImage: 3000 });
     ok(p.state === "stopped", `${p.state} après 600 images (${p.crashes} plantage(s))`);
     const sc = texte(a, 0) || texte(a, 1); ok(/^\d+$/.test(sc.trim()), `score illisible : « ${sc} »`);
-    const vertes = []; for (let i = 0; i < 768; i++) if (a.cells[LIBRE.TUILES + i] === 11) vertes.push(i); ok(vertes.length >= 15, `${vertes.length} tuiles de mur`);
+    const vertes = []; for (let i = 0; i < 768; i++) if (a.cells[LIBRE.TUILES + i] === 11) vertes.push(i); ok(vertes.length >= 10, `${vertes.length} tuiles de mur`);
+    const jaunes = []; for (let i = 0; i < 768; i++) if (a.cells[LIBRE.TUILES + i] === 10) jaunes.push(i); ok(jaunes.length >= 8, `${jaunes.length} tuiles d'oiseau : pas un sprite`);
   },
 };
 

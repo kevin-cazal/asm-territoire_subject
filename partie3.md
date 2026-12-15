@@ -14,7 +14,8 @@ Dans l'arène, le mode libre remplace le match : pas de bot, pas de cycles compt
 - Le clavier : clique sur l'écran, un cadre bleu apparaît, les touches vont au programme. La case 1792 (`CLAVIER`) contient le code de la dernière touche tapée, 0 quand rien. La case 1793 (`TOUCHES`) contient les touches tenues en ce moment, un bit chacune : 1 haut, 2 bas, 4 gauche, 8 droite, 16 espace.
 - Les noms `TEXTE`, `TUILES`, `CLAVIER`, `TOUCHES` et `PROG` s'écrivent à la place du nombre : `SET r1 #TUILES`.
 - Cinq appels système : `SYS putc` écrit `r0` comme caractère au curseur ; `SYS putn` écrit `r0` en décimal ; `SYS getc` attend une touche et met son code dans `r3` ; `SYS getn` attend un nombre tapé puis Entrée et le met dans `r3` ; `SYS vsync` attend la prochaine image de l'écran, il y en a 30 par seconde.
-- Deux directives posent des nombres dans la mémoire, après ton code : `TXT "Bonjour"` pose le code de chaque lettre puis un 0 ; `NUM 3 1 4` pose 3, 1 et 4. Une étiquette devant donne leur adresse : `message: TXT "Bonjour"` puis `SET r1 #message`. Les directives vont après le `STP` : le programme ne doit pas les exécuter.
+- Trois directives posent des nombres dans la mémoire, après ton code : `TXT "Bonjour"` pose le code de chaque lettre puis un 0 ; `NUM 3 1 4` pose 3, 1 et 4 ; `BIN 00011000` pose une ligne de huit bits, le nombre 24. Une étiquette devant donne leur adresse : `message: TXT "Bonjour"` puis `SET r1 #message`. Les directives vont après le `STP` : le programme ne doit pas les exécuter.
+- Un sprite : des cases qui se suivent, une par ligne, les huit bits de chaque case sont huit tuiles. `SYS sprite` le dessine : `r1` = l'adresse du sprite, `r2` = son nombre de lignes, `r3` = la case de la tuile du coin haut gauche (`TUILES` + 32 × y + x), `r0` = la couleur. Un bit à 1 peint la tuile, un bit à 0 ne touche à rien ; la couleur 0 efface.
 
 ## Texte
 
@@ -186,10 +187,30 @@ Toutes les couleurs sur une ligne.
 
 **C'est réussi si :** la ligne du haut va du noir à la pêche en 16 bandes de deux tuiles, dans l'ordre des nombres.
 
-### Le curseur
-<!-- ws: {type: exercise, id: libre-curseur, points: 200} -->
+### Le sprite
+<!-- ws: {type: exercise, id: libre-sprite, points: 150} -->
 
-Une tuile que les flèches déplacent.
+Un dessin de huit lignes, posé sur l'écran d'un seul appel.
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **Un sprite** s'écrit avec `BIN`, une ligne par ligne du dessin, après le `STP` : `oiseau:` puis huit `BIN 00011000`-style lignes. Chaque 1 est une tuile peinte, chaque 0 une tuile laissée telle quelle.
+
+> 🧰 **`SYS sprite`** dessine le sprite dont l'adresse est dans `r1`, sur `r2` lignes, à partir de la case `r3` (une tuile : `TUILES` + 32 × y + x), avec la couleur `r0`. Il coûte un cycle par ligne. Dessiner le même sprite avec la couleur 0 l'efface.
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
+**Ton objectif :** un sprite de ton choix, en huit lignes, dessiné au milieu de l'écran, effacé, puis redessiné dans un coin.
+
+**C'est réussi si :** le sprite apparaît au milieu, disparaît, réapparaît dans un coin, et le programme affiche « arrêté (STP) ».
+
+### Le curseur
+<!-- ws: {type: exercise, id: libre-curseur, points: 200, requires: [libre-sprite]} -->
+
+Demande d'avoir fait Le sprite. Un sprite que les flèches déplacent.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -201,7 +222,7 @@ Une tuile que les flèches déplacent.
 
 > 🧰 **Lire un bit** : `LD r2 r1` avec `TOUCHES` dans `r1`, puis `SUB r2 #8` ; `JLT` saute si le résultat est négatif, donc si la touche droite n'est pas tenue… à condition d'avoir retiré les bits plus grands avant. Le plus simple : tester les touches de la plus grande à la plus petite, en retirant le bit à chaque fois qu'il est présent.
 
-> 🧰 **La boucle d'un jeu** : effacer la tuile (écrire 0), lire `TOUCHES`, changer la position, dessiner la tuile (écrire une couleur), `SYS vsync`, recommencer.
+> 🧰 **La boucle d'un jeu** : effacer le sprite (`SYS sprite` avec la couleur 0), lire `TOUCHES`, changer la position, dessiner le sprite (`SYS sprite` avec sa couleur), `SYS vsync`, recommencer.
 >
 > ![La boucle d'un jeu : effacer la tuile, lire TOUCHES, calculer la position, dessiner la tuile, SYS vsync, recommencer ; un tour de boucle est une image, 30 par seconde ; sans l'étape effacer, l'ancienne tuile reste et fait une traînée.](img/outil-bouclejeu.webp)
 > <!-- ws:anim {src: img/outil-bouclejeu.webm, chapters: img/outil-bouclejeu.vtt} -->
@@ -210,9 +231,9 @@ Une tuile que les flèches déplacent.
 #### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** une tuile blanche qui se déplace d'une case par image dans la direction des flèches tenues.
+**Ton objectif :** un sprite blanc, une flèche de huit lignes, qui se déplace d'une tuile par image dans la direction des flèches tenues.
 
-**C'est réussi si :** la tuile suit les flèches sans laisser de trace derrière elle, et le programme tourne tant que tu ne cliques pas sur Pause.
+**C'est réussi si :** le sprite suit les flèches sans laisser de trace derrière lui, et le programme tourne tant que tu ne cliques pas sur Pause.
 
 ## Jeu
 
@@ -226,11 +247,13 @@ Demande d'avoir fait Le curseur. Un oiseau qui tombe, un mur qui avance, la barr
 
 > 🧰 **L'état du jeu** tient dans des cases : la ligne de l'oiseau, la colonne du mur, la ligne du trou, le score. `NUM 12 31 10 0` les pose après le code, une étiquette devant donne leur adresse ; `LD` les lit, `ST` les change.
 
+> 🧰 **L'oiseau est un sprite** de huit lignes, jaune, dessiné et effacé avec `SYS sprite` ; sa case de coin est `TUILES` + 32 × ligne + 4.
+
 > 🧰 **La gravité** : toutes les quatre images, la ligne de l'oiseau augmente de 1. **Le saut** : quand le bit 16 de `TOUCHES` est présent, la ligne diminue de 3.
 
 > 🧰 **Le mur** : une colonne de tuiles vertes, sauf trois tuiles de trou. À chaque image, effacer la colonne, retirer 1 à la colonne du mur, redessiner ; quand la colonne passe 0, le mur repart de 31 et le score prend 1.
 
-> 🧰 **Toucher le mur** : quand la colonne du mur est celle de l'oiseau et que sa ligne n'est pas dans le trou, le jeu s'arrête : `STP`.
+> 🧰 **Toucher le mur** : quand la colonne du mur est entre la colonne 4 et la colonne 11 (les huit tuiles de l'oiseau) et que la ligne de l'oiseau n'est pas dans le trou, le jeu s'arrête : `STP`. Le programme compare les positions : l'arène ne le fait pas pour lui.
 
 > 🧰 **Le score** s'écrit sur l'écran texte : `SYS putn`, après avoir remis le curseur au début avec un saut de ligne ou en écrivant directement dans les cases de `TEXTE`.
 <!-- /ws:toolbox -->
@@ -238,7 +261,7 @@ Demande d'avoir fait Le curseur. Un oiseau qui tombe, un mur qui avance, la barr
 #### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** l'oiseau (une tuile jaune, colonne 4) tombe d'une ligne toutes les quatre images, espace le fait monter de trois lignes, un mur vert avec un trou de trois tuiles avance d'une colonne par image depuis la droite ; toucher le mur arrête le jeu ; le nombre de murs passés s'affiche.
+**Ton objectif :** l'oiseau (un sprite jaune de huit lignes, colonne 4) tombe d'une ligne toutes les quatre images, espace le fait monter de trois lignes, un mur vert avec un trou de dix tuiles avance d'une colonne par image depuis la droite ; toucher le mur arrête le jeu ; le nombre de murs passés s'affiche.
 
 **C'est réussi si :** l'oiseau tombe et saute à la barre espace, un mur passe, le score monte d'un, et toucher un mur affiche « arrêté (STP) ».
 

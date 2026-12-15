@@ -64,4 +64,18 @@ class LEcranEnMemoire(Scene):
         self.next_section("l'écran texte : les cases à partir de 0")
         p5 = phrase("L'écran texte marche pareil : les cases 0 à 999, 40 par ligne, et la valeur est le code d'une lettre : 65 écrit A.")
         self.play(FadeTransform(p4, p5), FadeOut(fleche2), run_time=0.5)
+        self.wait(1.6)
+
+        self.next_section("un sprite : des cases qui se suivent, une ligne de huit tuiles chacune")
+        self.play(FadeOut(code_l), FadeOut(surl), *[t.animate.set_fill("#000000") for t in tuiles], FadeOut(m), FadeOut(nums), FadeOut(et_m), FadeOut(pts), run_time=0.5)
+        OISEAU = ["00000000", "00011000", "00111100", "01111110", "11111111", "00111100", "00100100", "01000010"]
+        code_s = bloc_code(["SET r0 #10", "SET r1 #oiseau", "SET r2 #8", "SET r3 #TUILES", "ADD r3 #268", "SYS sprite", "STP", "oiseau:"] + [f"  BIN {r}" for r in OISEAU], 18).move_to(LEFT * 4.8 + DOWN * 0.4)
+        self.play(FadeIn(code_s), run_time=0.5)
+        p6 = phrase("Un sprite : huit cases qui se suivent, une par ligne. BIN 00011000 est le nombre 24 : ses bits à 1 sont des tuiles.")
+        self.play(FadeTransform(p5, p6), run_time=0.5)
+        surl_s = surligne(code_s[5]); self.play(Create(surl_s), run_time=0.3)
+        for r, bits in enumerate(OISEAU):
+            self.play(surl_s.animate.become(surligne(code_s[8 + r])), *[tuiles[(8 + r) * 32 + 12 + c].animate.set_fill(PALETTE[10]) for c in range(8) if bits[c] == "1"] or [Wait(0.01)], run_time=0.3)
+        p7 = phrase("SYS sprite les peint d'un coup à partir de la case r3, avec la couleur r0 : un bit à 1 peint, un bit à 0 ne touche à rien.")
+        self.play(FadeTransform(p6, p7))
         self.wait(2.0)

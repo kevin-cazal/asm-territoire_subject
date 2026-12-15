@@ -50,6 +50,7 @@ runtime:
       "Compte à rebours": {mode: libre}
       "Un carré de couleur": {mode: libre}
       "Le dégradé": {mode: libre}
+      "Le sprite": {mode: libre}
       "Le curseur": {mode: libre}
       "L'oiseau": {mode: libre}
   pane:
