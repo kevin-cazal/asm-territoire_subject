@@ -18,7 +18,7 @@ runtime:
   engine: "asm-arena"
   language: "asm"
   id: "asm-arena"
-  version: "dev7"
+  version: "dev8"
   title: "L'arène"
   # Ce que l'étape en cours règle dans l'arène (adaptateur asm-arena.js) : la durée du
   # match, le bot, la carte et les départs, par nom d'étape ; "*" vaut pour les étapes
