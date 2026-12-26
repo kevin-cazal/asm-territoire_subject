@@ -36,6 +36,7 @@ runtime:
       pc-boucle: { monte: true }
       pc-charger: { monte: true }
       pc-tuyau: { monte: true }
+      pc-boutique: { monte: true, credits: 650 }
 
 platform:
   mode_default: instructor_led
