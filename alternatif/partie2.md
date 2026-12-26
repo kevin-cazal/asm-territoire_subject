@@ -165,7 +165,7 @@ Les crédits gagnés achètent de meilleures pièces. Première dépense : un le
 
 > 🧰 **L'onglet « La boutique »** (à côté de « La mémoire ») : une ligne par pièce et par palier, avec ses specs, son énergie, sa chaleur, son prix. « Acheter » pose la pièce sur le plateau. Le lecteur 256 mots coûte 200 crédits ; la partie 2 en rapporte 650.
 
-> 🧰 **Monter la pièce achetée** : « Éteindre » (on ne touche pas aux pièces d'une machine allumée), « Retirer le boîtier », puis le même geste qu'en partie 1 : clique la pièce sur le plateau, tourne-la, clique son support. L'ancienne pièce retourne au plateau ; « Revendre » dans la boutique en rend la moitié du prix (25 crédits pour une pièce de départ).
+> 🧰 **Monter la pièce achetée** : « Éteindre » (on ne touche pas aux pièces d'une machine allumée), « Retirer le boîtier », puis le même geste qu'en partie 1 : clique la pièce sur le plateau, tourne-la, clique l'ancienne pièce (elle est sur le support). L'ancienne pièce retourne au plateau ; « Revendre » dans la boutique en rend la moitié du prix (25 crédits pour une pièce de départ).
 
 > 🧰 **L'énergie et la chaleur** : la ligne « Énergie » de la boutique compare ce que les pièces montées demandent à ce que le bloc fournit. Au-dessus, le BIOS refuse de démarrer. Un processeur plus rapide chauffe plus : au-dessus de 70 degrés il ralentit. Le refroidissement et le bloc s'achètent aussi.
 <!-- /ws:toolbox -->

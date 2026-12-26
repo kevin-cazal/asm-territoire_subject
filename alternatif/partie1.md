@@ -93,7 +93,7 @@ Trois prises à brancher sur les ports du fond de la carte mère : l'écran, le 
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🧰 **La prise de l'écran** attend derrière la carte, au bout de son câble : un trapèze bleu. Le port est un trapèze de la même forme : le grand côté vers l'arrière. **La prise du clavier** est ronde, avec une encoche dorée ; son port a un ergot doré. **Le bloc d'alimentation** est sur le plateau : la boîte va dans la baie du fond à droite, et sa prise à clip se pose sur le connecteur à loquet. Le bloc de départ fournit 120 W ; chaque pièce en consomme une part (le BIOS fait le compte à l'allumage).
+> 🧰 **La prise de l'écran** (une prise VGA) attend derrière la carte, au bout de son câble : un trapèze bleu à 15 broches, deux vis. Le port est un trapèze de la même forme : le grand côté vers l'arrière. **La prise du clavier** (une prise PS/2) est ronde et violette, avec une encoche dorée ; son port a un ergot doré. **Le bloc d'alimentation** est sur le plateau : la boîte va dans la baie du fond à droite, et sa prise à 24 broches (le clip doré d'un côté) se pose sur le connecteur à loquet. Le bloc de départ fournit 120 W ; chaque pièce en consomme une part (le BIOS fait le compte à l'allumage).
 
 > 🧰 **Entrée et sortie** : le clavier est l'entrée de la machine (ce que tu tapes arrive dans la case 1792), l'écran est sa sortie (ce qu'elle écrit dans les cases 0 à 999 s'affiche). Sans eux, la machine tourne mais personne ne le voit.
 
