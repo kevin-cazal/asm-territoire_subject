@@ -8,14 +8,16 @@ La disquette OS contient le moniteur : un système minuscule qui lit ce que tu t
 ## Démarrer sur la disquette OS
 <!-- ws: {type: exercise, id: pc-os, points: 50} -->
 
-Insérer la disquette OS, rallumer : le BIOS la trouve et lance le moniteur.
+Insérer la disquette OS, redémarrer : le BIOS la trouve et lance le moniteur.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
 
 > 🧰 **Amorcer** : le BIOS regarde la disquette ; si c'est un système, il le charge et lui donne la main. « systeme charge. » puis « MONITEUR 1.0 · ? pour l'aide » et l'invite `\`.
 
-> 🧰 **Parler au moniteur** : clique l'écran pour lui donner le clavier, tape une ligne, Entrée. `?` affiche l'aide. `C` efface l'écran.
+> 🧰 **Insérer la disquette** : « Voir l'établi », clique la disquette OS (elle entre dans la fente du boîtier), puis « Redémarrer » ou le petit bouton gris de la façade. La caméra revient sur l'écran.
+
+> 🧰 **Parler au moniteur** : l'écran en grand a le clavier. Tape une ligne, Entrée. `?` affiche l'aide. `C` efface l'écran.
 <!-- /ws:toolbox -->
 
 #### Mise en application

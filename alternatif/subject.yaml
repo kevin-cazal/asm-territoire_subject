@@ -1,0 +1,48 @@
+# Subject manifest — convention 2.0. Piste alternative « Monter le PC » (Kevin, 17/12/2026) :
+# la même machine que Territoire, un autre fil : monter l'ordinateur, lui donner un système,
+# faire tourner des programmes depuis des disquettes.
+schema_version: "2.0"
+
+project:
+  name: "Monter le PC"
+  slug: "monter-le-pc"
+  summary: "Une carte mère vide, un plateau de pièces, un écran éteint. Monte la machine, allume-la, donne-lui un système."
+  entrypoint: "intro.md"
+
+cover:
+  media: img/intro-machine.png
+  tagline: "Pose les pièces dans le bon sens, allume, et la machine te parle."
+
+# Le runtime : la page pc/ du dépôt asm-arena_runtime, servie telle quelle sous l'id pc-builder.
+runtime:
+  engine: "asm-arena"
+  language: "asm"
+  id: "pc-builder"
+  version: "latest"
+  title: "La machine"
+  pane:
+    placement: side
+    open: true
+    size: 60
+  # Les réglages par étape (lus par la page via l'adaptateur) : à partir de la partie 2 la machine
+  # arrive montée, l'élève n'a pas à la remonter (Kevin, 26/12).
+  params:
+    steps:
+      "*": {}
+      pc-os: { monte: true }
+      pc-lire: { monte: true }
+      pc-ecrire: { monte: true }
+      pc-lancer: { monte: true }
+      pc-boucle: { monte: true }
+      pc-charger: { monte: true }
+      pc-tuyau: { monte: true }
+
+platform:
+  mode_default: instructor_led
+  validation_default: checkpoint
+  points_default: 50
+
+documents:
+  - intro.md
+  - partie1.md
+  - partie2.md
