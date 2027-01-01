@@ -6,14 +6,14 @@ Une carte mère vide, un plateau de pièces, un écran éteint. Tu poses chaque 
 ## Le processeur
 <!-- ws: {type: exercise, id: pc-cpu, points: 50} -->
 
-Le processeur va dans son support, dans un seul sens.
+Le processeur va dans son support.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🧰 **Prendre une pièce** : clique-la sur le plateau, elle se soulève et brille. **La tourner** : la touche R ou le bouton « Tourner la pièce », un quart de tour à chaque fois, toujours dans le même sens. **La poser** : clique son support sur la carte mère. Passe le pointeur sur une pièce ou un support : une bulle dit ce que c'est.
+> 🧰 **Prendre une pièce** : clique-la sur le plateau, elle se soulève et brille ; un anneau vert marque son support et une ombre verte de la pièce flotte dessus. **La poser** : clique le support, la pièce s'y pose. Passe le pointeur sur une pièce ou un support : une bulle dit ce que c'est.
 
-> 🧰 **Le détrompeur** : le processeur a un point doré dans un coin, le support a un triangle doré dans un coin. La pièce ne rentre que si le point est dans le coin du triangle. Sinon elle cogne et revient.
+> 🧰 **Le détrompeur** : le processeur a un point doré dans un coin, le support a un triangle doré dans le même coin. Sur une vraie carte, c'est ce qui empêche de le poser à l'envers ; ici la pièce se pose toute seule dans le bon sens.
 
 > 🧰 **Ce que fait le processeur** : il lit une instruction dans la mémoire, l'exécute, passe à la suivante. Une instruction par cycle, et rien d'autre : il ne sait pas ce qu'il fait.
 <!-- /ws:toolbox -->
@@ -21,19 +21,19 @@ Le processeur va dans son support, dans un seul sens.
 #### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** le processeur posé dans son support, le point doré dans le coin du triangle.
+**Ton objectif :** le processeur posé dans son support.
 
 **C'est réussi si :** le processeur est descendu dans son support, le message dit « Le processeur est en place », et la première étape de la liste est barrée.
 
 ## Le radiateur
 <!-- ws: {type: exercise, id: pc-radiateur, points: 50} -->
 
-Le radiateur se pose sur le processeur, dans n'importe quel sens.
+Le radiateur se pose sur le processeur.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🧰 **Poser le radiateur** : clique-le sur le plateau, puis clique le processeur. Pas de détrompeur : un radiateur rentre dans les deux sens.
+> 🧰 **Poser le radiateur** : clique-le sur le plateau, puis clique le processeur.
 
 > 🧰 **La chaleur** : le processeur chauffe quand il exécute des instructions, d'autant plus qu'il est rapide. Le radiateur évacue cette chaleur. En haut de la page, la température de la machine : au-dessus de 70 degrés le processeur ralentit de moitié, au-dessus de 90 il va quatre fois moins vite. Le processeur de départ chauffe peu : son radiateur suffit.
 <!-- /ws:toolbox -->
@@ -48,12 +48,12 @@ Le radiateur se pose sur le processeur, dans n'importe quel sens.
 ## La mémoire
 <!-- ws: {type: exercise, id: pc-ram, points: 50} -->
 
-La barrette de mémoire va dans sa fente, l'encoche en face de l'ergot.
+La barrette de mémoire va dans sa fente, la longue fente noire de la carte.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🧰 **Le détrompeur** : la barrette a une encoche dorée qui n'est pas au milieu ; la fente a un ergot doré au même endroit. À l'envers, l'encoche tombe à côté : ça ne rentre pas.
+> 🧰 **Le détrompeur** : la barrette a une encoche dorée qui n'est pas au milieu ; la fente a un ergot doré au même endroit. Sur une vraie carte, une barrette à l'envers ne rentre pas.
 
 > 🧰 **Ce que contient la mémoire** : la barrette de départ a 4096 cases, numérotées de 0 à 4095, toutes à 0 quand on allume. Tout ce que le processeur exécute, tout ce qu'il lit et écrit, est dans ces cases. L'écran et le clavier aussi : les cases 0 à 999 sont l'écran texte, la case 1792 est le clavier. Les barrettes de la boutique ont 8192 et 16384 cases.
 <!-- /ws:toolbox -->
@@ -61,19 +61,19 @@ La barrette de mémoire va dans sa fente, l'encoche en face de l'ergot.
 #### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** la barrette posée dans sa fente, l'encoche en face de l'ergot.
+**Ton objectif :** la barrette posée dans sa fente.
 
 **C'est réussi si :** la barrette tient debout dans la fente et la troisième étape de la liste est barrée.
 
 ## Le lecteur de disquette
 <!-- ws: {type: exercise, id: pc-lecteur, points: 50} -->
 
-Le lecteur se branche par sa nappe, l'ergot de la nappe dans le creux du connecteur.
+Le lecteur se branche par sa nappe, sur la rangée de broches à côté de la baie.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🧰 **Le détrompeur** : la prise au bout de la nappe a un ergot doré sur un côté ; le connecteur de la carte mère a un creux doré du même côté. Retournée, la nappe ne se branche pas.
+> 🧰 **La nappe** : le câble plat qui relie le lecteur à la carte mère ; sa prise a un ergot doré, le connecteur un creux du même côté. Clique le connecteur : le lecteur entre dans sa baie et la nappe se branche.
 
 > 🧰 **Une disquette** est une suite de mots, comme une partie de la mémoire mise de côté. Le lecteur sait la lire ; la machine sait la recopier dans la mémoire, à l'adresse qu'on lui dit. Le lecteur de départ lit des disquettes de 64 mots au plus. Cinq disquettes sont posées devant le clavier : OS, X · texte, X · nombres, Y · majuscules, Y · compte. Cliquer une disquette l'insère ; « Éjecter la disquette » la ressort.
 <!-- /ws:toolbox -->
@@ -88,12 +88,12 @@ Le lecteur se branche par sa nappe, l'ergot de la nappe dans le creux du connect
 ## Brancher l'écran, le clavier et l'alimentation
 <!-- ws: {type: exercise, id: pc-brancher, points: 50} -->
 
-Trois prises à brancher sur les ports du fond de la carte mère : l'écran, le clavier, le bloc d'alimentation. Chacune a son détrompeur.
+Trois prises à brancher sur les ports du fond de la carte mère : l'écran, le clavier, le bloc d'alimentation.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🧰 **La prise de l'écran** (une prise VGA) attend derrière la carte, au bout de son câble : un trapèze bleu à 15 broches, deux vis. Le port est un trapèze de la même forme : le grand côté vers l'arrière. **La prise du clavier** (une prise PS/2) est ronde et violette, avec une encoche dorée ; son port a un ergot doré. **Le bloc d'alimentation** est sur le plateau : la boîte va dans la baie du fond à droite, et sa prise à 24 broches (le clip doré d'un côté) se pose sur le connecteur à loquet. Le bloc de départ fournit 120 W ; chaque pièce en consomme une part (le BIOS fait le compte à l'allumage).
+> 🧰 **La prise de l'écran** (une prise VGA) attend derrière la carte, au bout de son câble : un trapèze bleu à 15 broches, deux vis ; son port est le trapèze bleu de la carte. **La prise du clavier** (une prise PS/2) est ronde et violette ; son port est le rond violet. **Le bloc d'alimentation** est sur le plateau : clique-le, puis clique le connecteur blanc à 24 broches : la boîte va dans la baie du fond à droite et sa prise se branche. Le bloc de départ fournit 120 W ; chaque pièce en consomme une part (le BIOS fait le compte à l'allumage).
 
 > 🧰 **Entrée et sortie** : le clavier est l'entrée de la machine (ce que tu tapes arrive dans la case 1792), l'écran est sa sortie (ce qu'elle écrit dans les cases 0 à 999 s'affiche). Sans eux, la machine tourne mais personne ne le voit.
 
