@@ -15,7 +15,7 @@ Insérer la disquette OS, redémarrer : le BIOS la trouve et lance le moniteur.
 
 > 🧰 **Amorcer** : le BIOS regarde la disquette ; si c'est un système, il le charge et lui donne la main. « systeme charge. » puis « MONITEUR 1.0 · ? pour l'aide » et l'invite `\`.
 
-> 🧰 **Insérer la disquette** : « Voir l'établi », clique la disquette OS (elle entre dans la fente du boîtier), puis « Redémarrer » ou le petit bouton gris de la façade. La caméra revient sur l'écran.
+> 🧰 **Insérer la disquette** : « Établi », clique la disquette OS (elle entre dans la fente du boîtier), puis le petit bouton gris de la façade, ou « Redémarrer » depuis l'écran. La caméra revient sur l'écran.
 
 > 🧰 **Parler au moniteur** : l'écran en grand a le clavier. Tape une ligne, Entrée. `?` affiche l'aide. `C` efface l'écran.
 <!-- /ws:toolbox -->
@@ -163,7 +163,7 @@ Les crédits gagnés achètent de meilleures pièces. Première dépense : un le
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🧰 **L'onglet « La boutique »** (à côté de « La mémoire ») : une ligne par pièce et par palier, avec ses specs, son énergie, sa chaleur, son prix. « Acheter » pose la pièce sur le plateau. Le lecteur 256 mots coûte 200 crédits ; la partie 2 en rapporte 650.
+> 🧰 **L'onglet « La boutique »** (à côté de « La mémoire ») : une ligne par pièce et par palier, avec ses specs, son énergie, sa chaleur, son prix. « Acheter » pose la pièce sur le plateau, machine allumée ou non. Le lecteur 256 mots coûte 200 crédits ; la partie 2 en rapporte 650.
 
 > 🧰 **Monter la pièce achetée** : « Éteindre » (on ne touche pas aux pièces d'une machine allumée), « Retirer le boîtier », puis le même geste qu'en partie 1 : clique la pièce sur le plateau, puis clique l'ancienne pièce (elle est sur le support). L'ancienne pièce retourne au plateau ; « Revendre » dans la boutique en rend la moitié du prix (25 crédits pour une pièce de départ).
 

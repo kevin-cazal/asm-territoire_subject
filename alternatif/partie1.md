@@ -11,7 +11,7 @@ Le processeur va dans son support.
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🧰 **Prendre une pièce** : clique-la sur le plateau, elle se soulève et brille ; un anneau vert marque son support et une ombre verte de la pièce flotte dessus. **La poser** : clique le support, la pièce s'y pose. Passe le pointeur sur une pièce ou un support : une bulle dit ce que c'est.
+> 🧰 **Prendre une pièce** : clique-la sur le plateau, elle se soulève et brille ; un anneau vert marque son support et une ombre verte de la pièce flotte dessus. **La poser** : clique le support, la pièce s'y pose. Tu peux aussi la glisser du plateau jusqu'au support, bouton enfoncé. **La reposer** : Échap, le clic droit, ou un clic à côté. Passe le pointeur sur une pièce ou un support : une bulle dit ce que c'est.
 
 > 🧰 **Le détrompeur** : le processeur a un point doré dans un coin, le support a un triangle doré dans le même coin. Sur une vraie carte, c'est ce qui empêche de le poser à l'envers ; ici la pièce se pose toute seule dans le bon sens.
 
@@ -119,7 +119,7 @@ Le bouton rouge sur la façade, ou le bouton « Allumer » en haut. La caméra s
 
 > 🧰 **Sans système**, l'écran dit « pas de systeme : insere la disquette OS puis redemarre ». La machine n'a rien à exécuter : elle attend. C'est l'état normal d'un ordinateur dont la mémoire est vide.
 
-> 🧰 **L'écran en grand** : une fois la caméra posée sur l'écran, il prend tout le volet. Trois boutons en haut à droite : « Voir l'établi » revient sur la table sans éteindre (clique l'écran pour y revenir), « Redémarrer » relance le BIOS, « Éteindre » arrête tout.
+> 🧰 **L'écran en grand** : une fois la caméra posée sur l'écran, il prend tout le volet. Trois boutons en haut à droite : « Établi » revient sur la table sans éteindre (clique l'écran, ou « Écran » en haut, pour y revenir), « Redémarrer » relance le BIOS, « Éteindre » arrête tout.
 <!-- /ws:toolbox -->
 
 #### Mise en application
